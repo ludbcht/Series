@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mes films">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1b2436" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<title>Mes films et séries</title>
+<style>
+:root{color-scheme:light dark;--bg:#f2f5f7;--card:#fff;--ink:#17223b;--soft:#59647a;--line:#d5dce4;--accent:#2446d8;--on:#fff;--seen:#0d7a53;--ph:#dfe6ec}
+@media(prefers-color-scheme:dark){:root{--bg:#111827;--card:#1b2436;--ink:#edf1f7;--soft:#a5b0c4;--line:#323e55;--accent:#9db2ff;--on:#101a3a;--seen:#5fd6a5;--ph:#27324a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-top:10px;padding-bottom:10px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:none;padding:8px 12px;border-radius:8px;font-weight:600;color:var(--soft)}
+nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+#search{flex:1 1 220px;min-width:0;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+main.wrap{padding-top:28px;padding-bottom:60px;min-height:70vh}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:32px 0 12px}
+p{margin:0 0 12px;max-width:65ch}
+.soft{color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+select,.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 13px}
+.btn{font-weight:600}
+.btn.on{background:var(--seen);border-color:var(--seen);color:var(--bg)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.btn:disabled{opacity:.6;cursor:wait}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:24px 16px}
+.card{min-width:0;display:flex;flex-direction:column}
+.poster{position:relative;display:block;width:100%;aspect-ratio:2/3;padding:0;border:0;border-radius:8px;background:var(--ph);overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster .none{display:grid;place-items:center;height:100%;padding:12px;font-weight:600}
+.flag{position:absolute;left:8px;top:8px;background:var(--seen);color:var(--bg);font-size:13px;font-weight:700;border-radius:5px;padding:2px 8px}
+.flag.px{left:auto;right:8px;background:var(--ink);color:var(--bg)}
+.flag.want{background:var(--accent);color:var(--on)}
+.name{font-weight:600;line-height:1.3;margin-top:8px;overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--soft);margin-bottom:8px}
+.acts{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.acts .btn{font-size:14px;padding:6px 10px;flex:1}
+.prog{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--seen)}
+.cal{max-width:620px}
+.cal h3{font-size:16px;margin:18px 0 6px}
+.calrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:8px 0}
+.calrow img,.calrow .noimg{width:40px;height:60px;object-fit:cover;border-radius:5px;background:var(--ph);flex:none}
+.calrow>span:last-child{min-width:0;overflow-wrap:anywhere}
+.more{display:block;margin:32px auto 0}
+.msg{padding:28px 0}
+.setup{max-width:620px;margin:20px auto}
+.setup li{margin-bottom:10px}
+.setup form{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}
+.setup .stay{flex:1 1 100%;display:flex;gap:10px;align-items:center}
+.setup .stay input{flex:none;width:20px;height:20px;accent-color:var(--accent)}
+.setup input{flex:1 1 260px;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+a{color:var(--accent)}
+dialog{width:min(820px,calc(100vw - 24px));max-height:90vh;border:1px solid var(--line);border-radius:12px;padding:0;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0a1020b0}
+.dt{padding:24px}
+.top{display:grid;grid-template-columns:170px 1fr;gap:22px}
+.top>*{min-width:0}
+.top h1{padding-right:80px;font-size:26px}
+.close{position:absolute;right:18px;top:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+details{border-top:1px solid var(--line)}
+summary{padding:13px 0;cursor:pointer;font-weight:600}
+summary span{float:right;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
+.ep{display:flex;align-items:center;gap:10px;padding:5px 0}
+.ep label{flex:1;min-width:0;display:flex;gap:10px;align-items:center;padding:4px 0;cursor:pointer}
+.ep input{width:20px;height:20px;accent-color:var(--seen);flex:none}
+.ep small{color:var(--soft);display:block}
+.ep .btn{font-size:13px;padding:4px 9px}
+.off{opacity:.65}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:20;max-width:90vw}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--soft)}
+footer .row{margin-top:0}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:1fr}.top .poster{width:120px}.dt{padding:18px}.wrap{padding-left:14px;padding-right:14px}}
+.rows{max-width:620px}
+.rowlink{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px 0}
+.rowlink strong{display:block}
+#banner{padding-top:14px}
+#banner>div{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+#banner p{margin:0;flex:1 1 260px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 16px;margin:14px 0}
+.checks label{display:flex;gap:10px;align-items:center;padding:7px 0;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.checks img{width:32px;height:32px;border-radius:7px}
+.big{display:flex;flex-wrap:wrap;gap:12px 40px;margin:18px 0}
+.big strong{display:block;font-size:30px;line-height:1.2}
+table{border-collapse:collapse;width:100%;max-width:520px}
+td{padding:8px 0;border-top:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.inline{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.inline input{flex:1 1 180px;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.saga{display:flex;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
+.saga>button:first-child{flex:1;min-width:0;text-align:left;border:0;background:none;padding:4px 0}
+@media(max-width:700px){
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);flex-wrap:nowrap;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav button{flex:1 1 0;min-width:0;min-height:48px;padding:4px 1px;font-size:12px}
+header .wrap{padding-top:calc(10px + env(safe-area-inset-top))}
+footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+.btn,select{min-height:42px}
+}
+.vote{max-width:420px;margin:0 auto;text-align:center}
+.vote .poster{width:min(230px,60vw);margin:14px auto}
+.vote p{margin-left:auto;margin-right:auto}
+.vote .row{justify-content:center}
+.vote .btn{min-width:110px;min-height:48px}
+.sub{border-top:1px solid var(--line);padding:14px 0;max-width:620px}
+.sub label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sub input{width:90px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.goal{border-top:1px solid var(--line);padding:12px 0;max-width:620px}
+.inside{padding:0 0 14px}
+textarea{width:100%;min-height:64px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.people .btn{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;text-align:left;border-radius:26px}
+.people img,.people .noface{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}
+.known{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+.known p{margin:0 0 6px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 18px;margin:14px 0;max-width:760px}
+.slots label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.slots input{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit}
+</style>
+</head>
+<body>
+<header hidden><div class="wrap">
+<nav aria-label="Navigation">
+<button data-view="next">À suivre</button><button data-view="tonight">Ce soir</button><button data-view="discover">Catalogue</button><button data-view="foryou">Pour toi</button><button data-view="mine">Ma liste</button><button data-view="settings">Réglages</button>
+</nav>
+<input id="search" type="search" placeholder="Chercher un film ou une série" aria-label="Chercher un film ou une série">
+</div></header>
+<div class="wrap" id="banner" role="status" hidden></div>
+<main class="wrap" id="main"></main>
+<footer hidden><div class="wrap">
+<input type="file" id="nffile" accept=".csv,text/csv" hidden><input type="file" id="file" accept=".json,application/json" hidden>
+<p>Ce produit utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB. Disponibilité en streaming : JustWatch.</p>
+</div></footer>
+<dialog id="dlg" aria-label="Fiche détaillée"></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module">
+/* ---------- Connexion ----------
+   Le mot de passe n’est enregistré nulle part : il sert à chiffrer les données de ce navigateur (PBKDF2 + AES-GCM). */
+const raw=window.localStorage, b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)}, unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const NAMES=['mfs.key','mfs.lib','mfs.hidden','mfs.plex','mfs.plexlib','mfs.cloud','mfs.recent','mfs.prefs','mfs.onlymine','mfs.lastbk','mfs.avail','mfs.arr'];
+async function derive(pass,salt,iter){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass.normalize('NFC')),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:unb(salt),iterations:iter},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(k,t){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(t)));return b64(iv)+'.'+b64(c)}
+async function unseal(k,s){const [iv,c]=s.split('.');return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(iv)},k,unb(c)))}
+const store={d:{},k:null,q:Promise.resolve(),
+  getItem(n){return this.d[n]??null},
+  setItem(n,v){v=String(v);this.d[n]=v;this.q=this.q.then(async()=>raw.setItem('mfs.e.'+n,await seal(this.k,v))).catch(()=>toast('Enregistrement impossible : le stockage du navigateur est plein ou bloqué.'))},
+  on(fn){addEventListener('storage',async e=>{if(!e.key?.startsWith('mfs.e.')||!e.newValue)return;const n=e.key.slice(6);try{this.d[n]=await unseal(this.k,e.newValue);fn({key:n})}catch{}})}
+};
+/* « Rester connecté » : garde la clé de chiffrement dans ce navigateur, sous une forme non lisible. Jamais le mot de passe. */
+function idb(mode,fn){return new Promise((ok,no)=>{const q=indexedDB.open('mfs',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>no(q.error);
+  q.onsuccess=()=>{const d=q.result,t=d.transaction('k',mode),x=fn(t.objectStore('k'));t.oncomplete=()=>{d.close();ok(x.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}})}
+const remember=k=>idb('readwrite',o=>o.put(k,'key')).catch(()=>{}), forget=()=>idb('readwrite',o=>o.delete('key')).catch(()=>{});
+async function openStore(k){
+  store.k=k;for(const n of NAMES){const v=raw.getItem('mfs.e.'+n);if(v)store.d[n]=await unseal(k,v)}
+  // Reprend ce qui était enregistré avant la connexion, même après une interruption
+  for(const n of NAMES){const v=raw.getItem(n);if(v===null)continue;const s=await seal(k,v);raw.removeItem(n);try{raw.setItem('mfs.e.'+n,s)}catch(e){raw.setItem(n,v);throw e}store.d[n]=v}
+}
+/* Vote oui / non, titre par titre. Sert aussi à la personne invitée, qui n’a ni compte ni clé. */
+function voteUI(box,list,intro,done){
+  const h=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),yes=[];let i=0;
+  const show=()=>{const x=list[i];if(!x)return done(yes);
+    box.innerHTML=`<div class="vote"><h1>${h(intro)}</h1><p class="soft">${i+1} sur ${list.length}</p><div class="poster">${/^\/[\w.-]+$/.test(x.p)?`<img alt="" src="https://image.tmdb.org/t/p/w342${x.p}">`:`<span class="none">${h(x.t)}</span>`}</div><h2>${h(x.t)}${x.y?` (${h(x.y)})`:''}</h2><p>${h(x.o)}</p><div class="row"><button class="btn" data-vote="0">Non</button><button class="btn main" data-vote="1">Oui</button></div></div>`;
+    box.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click',ev=>{ev.stopPropagation();if(b.dataset.vote==='1')yes.push(i);i++;show()}))};
+  show();
+}
+function matchHTML(list,both){
+  const h=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  return both.length?`<h1>${both.length>1?`${both.length} titres vous plaisent à tous les deux`:'Un titre vous plaît à tous les deux'}</h1>${both.map(i=>`<h2>${h(list[i].t)}${list[i].y?` (${h(list[i].y)})`:''}</h2>`).join('')}`:'<h1>Aucun titre en commun cette fois</h1><p>Relancez une série de propositions avec une autre envie.</p>';
+}
+async function guest(){
+  if(!location.hash.startsWith('#duo='))return false;
+  const box=document.querySelector('#main');document.querySelectorAll('header,footer').forEach(x=>x.hidden=true);let d;
+  try{
+    const z=location.hash.slice(5).replace(/-/g,'+').replace(/_/g,'/');if(z.length>20000)throw 0;
+    d=JSON.parse(await new Response(new Blob([unb(z)]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+    if(!Array.isArray(d.l)||!d.l.length||d.l.length>30||!Array.isArray(d.y))throw 0;
+    d.l=d.l.map(x=>({t:String(x.t).slice(0,120),y:String(x.y||'').slice(0,4),p:String(x.p||''),o:String(x.o||'').slice(0,300)}));
+  }catch{box.innerHTML='<div class="vote"><h1>Ce lien est incomplet</h1><p>Demande à la personne de te le renvoyer en entier.</p></div>';return true}
+  voteUI(box,d.l,'Soirée à deux : ça te tente ?',yes=>{
+    const both=yes.filter(i=>d.y.includes(i)),txt=both.length?'Soirée à deux, on a en commun : '+both.map(i=>d.l[i].t).join(', '):'Soirée à deux : aucun titre en commun, on relance ?';
+    box.innerHTML=`<div class="vote">${matchHTML(d.l,both)}<div class="row"><button class="btn main" id="tell">Envoyer le résultat</button></div><p id="told" class="soft" role="status"></p></div>`;
+    box.querySelector('#tell').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);box.querySelector('#told').textContent='Résultat copié. Colle-le dans un message.'}}catch(e){if(e.name!=='AbortError')box.querySelector('#told').textContent=txt}});
+  });
+  return true;
+}
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#duo='))location.reload()});
+/* Connexion automatique : acces.json contient les clés TMDB et JSONBin, chiffrées par le mot de passe. Le mot de passe n’y est pas. */
+const ACCES='https://ludbcht.github.io/Series/acces.json';let accesP;
+function getAcces(){return accesP||=(async()=>{
+  for(const u of location.origin==='https://ludbcht.github.io'?['acces.json']:['acces.json',ACCES])try{
+    const x=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!x.ok)continue;const a=await x.json();
+    if(a?.app==='mfs-acces'&&typeof a.z==='string'&&typeof a.salt==='string'&&a.iter>=1e6&&a.iter<=5e6)return a;
+  }catch{}
+  return null})()}
+async function openAcces(a,name,pass){
+  if(name.trim().toLowerCase()!==String(a.name).toLowerCase())return null;
+  try{const d=JSON.parse(await unseal(await derive(pass,a.salt,a.iter),a.z));return d?.cloud?.key&&d.cloud.bin?d:null}catch{return null}
+}
+const linkOf=(a,d)=>({key:d.cloud.key,bin:d.cloud.bin,...(d.cloud.head?{head:d.cloud.head}:{}),acc:a.at||1});
+async function unlock(){
+  const user=(()=>{try{return JSON.parse(raw.getItem('mfs.user'))}catch{return null}})();
+  if(user&&window.crypto?.subtle)try{
+    const k=await idb('readonly',o=>o.get('key'));
+    if(k&&await unseal(k,user.check)==='ok'){await openStore(k);document.querySelectorAll('header,footer').forEach(x=>x.hidden=false);return}
+  }catch{store.d={};store.k=null}
+  return askLogin(user,window.crypto?.subtle?await getAcces():null);
+}
+function askLogin(user,acces){return new Promise(done=>{
+  const box=document.querySelector('#main'),show=on=>document.querySelectorAll('header,footer').forEach(x=>x.hidden=!on);show(false);
+  if(!window.crypto?.subtle){box.innerHTML='<div class="setup"><h1>Ouvre le site avec le lanceur</h1><p>Ce navigateur ne permet pas la connexion quand la page est ouverte directement. Utilise « Ouvrir mon site ».</p></div>';return}
+  box.innerHTML=user||acces?`<div class="setup"><h1>Connexion</h1><form id="lock"><input name="u" aria-label="Utilisateur" placeholder="Utilisateur" autocomplete="username" required><input name="p" type="password" aria-label="Mot de passe" placeholder="Mot de passe" autocomplete="current-password" required><label class="stay"><input type="checkbox" name="stay" checked> Rester connecté sur cet appareil</label><button class="btn main">Se connecter</button></form><p id="lockerr" role="alert"></p>${user?'<button class="btn" id="forgot">Mot de passe oublié</button>':'<p class="soft">Ta liste et tes clés arriveront toutes seules.</p><button class="btn" id="fresh">Créer un accès sans liaison</button>'}</div>`
+  :`<div class="setup"><h1>Crée ton accès</h1><p>Choisis le mot de passe qui protégera ta liste et tes clés dans ce navigateur. Il n’est enregistré nulle part : personne ne pourra le retrouver à ta place.</p><form id="lock"><input name="u" aria-label="Utilisateur" value="Lud" autocomplete="username" required><input name="p" type="password" minlength="8" aria-label="Mot de passe, 8 caractères minimum" placeholder="Mot de passe (8 caractères minimum)" autocomplete="new-password" required><input name="p2" type="password" aria-label="Confirme le mot de passe" placeholder="Confirme le mot de passe" autocomplete="new-password" required><label class="stay"><input type="checkbox" name="stay" checked> Rester connecté sur cet appareil</label><button class="btn main">Créer mon accès</button></form><p id="lockerr" role="alert"></p></div>`;
+  const f=box.querySelector('#lock'),err=t=>box.querySelector('#lockerr').textContent=t,b=f.querySelector('button');
+  f.addEventListener('submit',async ev=>{
+    ev.preventDefault();ev.stopPropagation();const name=f.u.value.trim(),same=(x,y)=>x.toLowerCase()===y.toLowerCase();
+    if(!user&&!acces&&f.p.value!==f.p2.value)return err('Les deux mots de passe sont différents.');
+    b.disabled=true;err('Un instant…');
+    try{
+      if(user){
+        const k=await derive(f.p.value,user.salt,user.iter);let ok=false;try{ok=await unseal(k,user.check)==='ok'}catch{}
+        if(!ok||!same(name,user.name)){b.disabled=false;f.p.value='';return err('Utilisateur ou mot de passe incorrect.')}
+        await openStore(k);
+        let c={};try{c=JSON.parse(store.getItem('mfs.cloud'))||{}}catch{}
+        if(acces&&!c.off&&(!c.bin||c.acc&&(acces.at||1)>c.acc)){const d=await openAcces(acces,name,f.p.value);if(d){store.setItem('mfs.cloud',JSON.stringify(linkOf(acces,d)));if(d.key)store.setItem('mfs.key',d.key)}}
+      }else{
+        let d=null;if(acces&&!(d=await openAcces(acces,name,f.p.value))){b.disabled=false;f.p.value='';return err('Utilisateur ou mot de passe incorrect.')}
+        const salt=b64(crypto.getRandomValues(new Uint8Array(16))),iter=600000,k=await derive(f.p.value,salt,iter);
+        raw.setItem('mfs.user',JSON.stringify({name,salt,iter,check:await seal(k,'ok')}));await openStore(k);
+        if(d){store.setItem('mfs.cloud',JSON.stringify(linkOf(acces,d)));if(d.key)store.setItem('mfs.key',d.key)}
+      }
+      if(f.stay.checked)await remember(store.k);else await forget();
+    }catch{b.disabled=false;return err('Impossible d’ouvrir ou d’enregistrer tes données dans ce navigateur.')}
+    show(true);box.innerHTML='';done();
+  });
+  box.querySelector('#fresh')?.addEventListener('click',()=>{askLogin(null,null).then(done)});
+  box.querySelector('#forgot')?.addEventListener('click',async()=>{
+    if(!confirm('Le mot de passe ne peut pas être retrouvé. Effacer les données de ce navigateur et recommencer ? Tu pourras récupérer ta liste depuis JSONBin ou un fichier de sauvegarde, si tu en as.'))return;
+    for(const n of Object.keys(raw))if(n.startsWith('mfs.'))raw.removeItem(n);await forget();location.reload();
+  });
+  f.querySelector(user||acces?'[name=u]':'[name=p]').focus();
+})}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,3500)}
+let toastT;const $=s=>document.querySelector(s);
+if(await guest())await new Promise(()=>{}); // page d’invitation : le reste du site ne se charge pas
+await unlock();
+const main=$('#main'), dlg=$('#dlg');
+const API='https://api.themoviedb.org/3', IMG='https://image.tmdb.org/t/p/';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const frDate=s=>s?new Date(s+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'date inconnue';
+const read=(k,d)=>{try{return JSON.parse(store.getItem(k))??d}catch{return d}};
+let key=store.getItem('mfs.key')||'', lib=read('mfs.lib',{}), hidden=read('mfs.hidden',{}), prefs=read('mfs.prefs',{}); // prefs : prov (plateformes), lists (listes), plexbin
+let view='discover', run=0, mineTab='progress', timer, open=null;
+let f={type:'movie',sort:'trend',genre:'',page:1};
+const items=new Map(), genres={}, memo=new Map();
+
+function save(){persist();clSoon()}
+function persist(){try{store.setItem('mfs.lib',JSON.stringify(lib));store.setItem('mfs.hidden',JSON.stringify(hidden));store.setItem('mfs.prefs',JSON.stringify(prefs))}catch{toast('Enregistrement impossible : le stockage du navigateur est plein ou bloqué.')}}
+store.on(e=>{if(e.key==='mfs.prefs')prefs=read('mfs.prefs',{});if(e.key==='mfs.cloud')cl=read('mfs.cloud',{});if(e.key==='mfs.hidden')hidden=read('mfs.hidden',{});if(e.key==='mfs.lib'){lib=read('mfs.lib',{});if(!dlg.open)render()}});
+
+async function api(path,params={}){
+  const u=new URL(API+path);u.searchParams.set('language','fr-FR');
+  for(const k in params)if(params[k]!=='')u.searchParams.set(k,params[k]);
+  const v4=key.startsWith('eyJ');if(!v4)u.searchParams.set('api_key',key);
+  let r;try{r=await fetch(u,v4?{headers:{Authorization:'Bearer '+key}}:{})}catch{throw new Error('Pas de connexion au catalogue. Vérifie ta connexion Internet.')}
+  if(r.status===401)throw Object.assign(new Error('La clé TMDB n’est pas reconnue.'),{auth:1});
+  if(!r.ok)throw new Error(r.status===429?'Trop de demandes d’un coup. Réessaie dans quelques secondes.':'Le catalogue ne répond pas (erreur '+r.status+').');
+  return r.json();
+}
+function norm(x,type){
+  const t=type||x.media_type, o={t,id:x.id,title:x.title||x.name||'Sans titre',poster:x.poster_path||'',date:x.release_date||x.first_air_date||'',genres:x.genre_ids||(x.genres||[]).map(g=>g.id),vote:x.vote_average||0,votes:x.vote_count||0,...(x.runtime?{dur:x.runtime}:{})};
+  items.set(t+':'+o.id,o);return o;
+}
+const dayN=ts=>Math.floor((ts||0)/864e5)||1; // date d’un épisode vu, en jours (1 = inconnue)
+const kOf=o=>o.t+':'+o.id;
+const airedList=o=>Object.entries(o.aired||{}).map(([s,n])=>[+s,n]).filter(([s])=>s>0).sort((a,b)=>a[0]-b[0]).flatMap(([s,n])=>n.map(e=>[s,e]));
+const has=(o,s,e)=>!!(o.eps&&o.eps[s]&&o.eps[s][e]);
+function prog(o){const a=airedList(o),d=a.filter(([s,e])=>has(o,s,e)).length;return{done:d,total:a.length,next:a.find(([s,e])=>!has(o,s,e))}}
+const anyEp=o=>Object.values(o.eps||{}).some(s=>Object.keys(s).length);
+function state(o){
+  if(!o)return'';
+  if(o.t==='movie')return o.seen?'seen':o.want?'want':'';
+  if(!anyEp(o))return o.want?'want':'';
+  return prog(o).next?'progress':'seen';
+}
+function entry(k){if(!lib[k])lib[k]={...items.get(k)};return lib[k]}
+function tidy(k){const o=lib[k];if(o&&!state(o))delete lib[k];save()}
+
+const RICH={append_to_response:'watch/providers,videos,credits',include_video_language:'fr,en,null'};
+async function loadShow(id,rich){
+  const d=await api('/tv/'+id,rich?RICH:{append_to_response:'watch/providers'});
+  const nums=(d.seasons||[]).map(s=>s.season_number), seasons=[];
+  for(let i=0;i<nums.length;i+=20){
+    const part=nums.slice(i,i+20), r=await api('/tv/'+id,{append_to_response:part.map(n=>'season/'+n).join(',')});
+    for(const n of part)if(r['season/'+n])seasons.push(r['season/'+n]);
+  }
+  seasons.sort((a,b)=>(a.season_number||1e6)-(b.season_number||1e6));
+  const aired={},now=today();
+  for(const s of seasons){const l=(s.episodes||[]).filter(e=>e.air_date&&e.air_date<=now).map(e=>e.episode_number);if(l.length)aired[s.season_number]=l}
+  const eps=seasons.filter(x=>x.season_number>0).flatMap(x=>(x.episodes||[]).filter(e=>e.air_date).map(e=>[e.air_date,x.season_number,e.episode_number])).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]||a[2]-b[2]);
+  const rt=seasons.flatMap(x=>x.season_number>0?x.episodes||[]:[]).map(e=>e.runtime).filter(x=>x>0);
+  // Prochaine saison annoncée, même sans date ni liste d’épisodes
+  const top=Math.max(0,...Object.keys(aired).map(Number)),nx=(d.seasons||[]).filter(x=>x.season_number>top).sort((a,b)=>a.season_number-b.season_number)[0],nd=nx?(eps.find(e=>e[1]===nx.season_number)?.[0]||nx.air_date||''):'';
+  const ended=['Ended','Canceled'].includes(d.status);
+  const info={aired,ns:nx&&!ended?{n:nx.season_number,d:nd>now?nd:''}:null,ret:['Returning Series','In Production','Planned'].includes(d.status),dur:rt.length?Math.round(rt.reduce((a,b)=>a+b,0)/rt.length):0,lastDate:eps.filter(e=>e[0]<=now).pop()?.[0]||'',soon:eps.filter(e=>e[0]>now).slice(0,12),ended,nextDate:d.next_episode_to_air?.air_date||'',upd:Date.now()};
+  if(lib['tv:'+id]){Object.assign(lib['tv:'+id],info);save()}
+  return{d,seasons,info};
+}
+
+/* ---------- cartes ---------- */
+function poster(o,extra=''){
+  return `<button class="poster" data-act="open" data-k="${kOf(o)}" aria-label="Ouvrir la fiche : ${esc(o.title)}">${o.poster?`<img loading="lazy" alt="" src="${IMG}w342${esc(o.poster)}">`:`<span class="none">${esc(o.title)}</span>`}${extra}</button>`;
+}
+function card(o,why){
+  const k=kOf(o),l=lib[k],st=state(l),y=(o.date||'').slice(0,4);
+  const flag=({seen:'<span class="flag">Vu</span>',progress:'<span class="flag">En cours</span>',want:'<span class="flag want">À voir</span>'}[st]||'')+(inPlex(k)?'<span class="flag px">Plex</span>':'');
+  let mid='',acts;
+  if(o.t==='movie')acts=`<button class="btn ${st==='seen'?'on':''}" data-act="seen" data-k="${k}" aria-pressed="${st==='seen'}">${st==='seen'?'✓ Vu':'J’ai vu'}</button>`;
+  else{
+    acts=`<button class="btn" data-act="open" data-k="${k}">Épisodes</button>`;
+    if(l&&anyEp(l)){const p=prog(l);mid=`<div class="prog"><i style="width:${p.total?p.done/p.total*100:0}%"></i></div><div class="meta">${p.done} sur ${p.total} épisodes</div>`;
+      if(p.next&&view==='next'&&l.at&&Date.now()-l.at>30*864e5)acts=`<button class="btn" data-act="recap" data-k="${k}">J’en étais où ?</button>`;
+      if(p.next&&['mine','next'].includes(view))acts=(view==='next'&&acts.includes('recap')?acts:'')+`<button class="btn" data-act="next" data-k="${k}" data-s="${p.next[0]}" data-e="${p.next[1]}">Vu S${p.next[0]} É${p.next[1]}</button>`}
+  }
+  if(why)acts+=`<button class="btn" data-act="hide" data-k="${k}">Pas pour moi</button>`;
+  return `<article class="card" data-card="${k}">${poster(o,flag)}<div class="name">${esc(o.title)}</div><div class="meta">${why?(['foryou','tonight'].includes(view)&&y&&!why.startsWith(y)?y+'. ':'')+esc(why):(o.t==='tv'?'Série':'Film')+(y?', '+y:'')}</div>${mid}<div class="acts">${acts}</div></article>`;
+}
+function fail(e){
+  if(e.auth)return setup(e.message);
+  main.innerHTML=`<div class="msg"><h1>Impossible de charger la page</h1><p>${esc(e.message)}</p><button class="btn main" data-act="retry">Réessayer</button></div>`;
+}
+
+/* ---------- pages ---------- */
+function setup(err=''){
+  run++;
+  main.innerHTML=`<div class="setup"><h1>Branche ton catalogue</h1>
+  <p>Les films, séries et épisodes viennent de TMDB, une base mise à jour en continu. Il te faut une clé personnelle, gratuite pour un usage non commercial. C’est à faire une seule fois.</p>
+  <ol><li>Crée un compte sur <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a> et confirme ton e-mail.</li>
+  <li>Ouvre la page <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Paramètres, API</a> et demande une clé pour un usage personnel.</li>
+  <li>Copie la « clé d’API » et colle-la ici.</li></ol>
+  <form id="keyform"><input name="k" aria-label="Clé d’API TMDB" placeholder="Colle ta clé ici" autocomplete="off" required><button class="btn main">Ouvrir le catalogue</button></form>
+  <p id="keyerr" role="alert">${esc(err)}</p><p class="soft">La clé reste dans ce navigateur et n’est envoyée qu’à TMDB.</p></div>`;
+}
+function needKey(){
+  run++;const n=view==='plex'?'Plex':'Netflix';
+  main.innerHTML=`<h1>${n}</h1><p>Pour reconnaître tes titres ${n}, le site a d’abord besoin de ta clé TMDB. C’est à faire une seule fois dans ce navigateur.</p><button class="btn main" data-act="key">Ajouter ma clé TMDB</button>`;
+}
+const PARENT={week:'next',subs:'settings',duo:'tonight',plex:'settings',netflix:'settings',cloud:'settings',platforms:'settings',stats:'mine'};
+const back='<button class="btn" data-view="settings">Retour aux réglages</button><br><br>';
+function render(){
+  banner();
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.view===(PARENT[view]||view)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(!key&&['plex','netflix'].includes(view))return needKey();
+  if(!key&&!['next','mine','cloud','stats','settings'].includes(view))return setup();
+  ({next:nextView,week:weekView,subs:subsView,duo:duoView,tonight:tonightView,settings:settingsView,platforms:platformsView,stats:statsView,discover,foryou,mine,search:searchView,plex:plexView,netflix:netflixView,cloud:cloudView})[view]();
+}
+async function genreList(t){return genres[t]||=(await api(`/genre/${t}/list`)).genres}
+function query(){
+  const m=f.type==='movie',d=m?'primary_release_date':'first_air_date',p={page:f.page,with_genres:f.genre,include_adult:false};
+  const mineOn=useMine()&&f.sort!=='soon';if(mineOn)Object.assign(p,provQ());
+  if(f.sort==='trend'&&!f.genre&&!mineOn)return api(`/trending/${f.type}/week`,{page:f.page});
+  if(f.sort==='new')Object.assign(p,{sort_by:d+'.desc',[d+'.lte']:today(),'vote_count.gte':5});
+  else if(f.sort==='soon')Object.assign(p,{sort_by:'popularity.desc',[d+'.gte']:new Date(Date.now()+864e5).toISOString().slice(0,10)});
+  else if(f.sort==='best')Object.assign(p,{sort_by:'vote_average.desc','vote_count.gte':500});
+  else p.sort_by='popularity.desc';
+  return api('/discover/'+f.type,p);
+}
+async function discover(){
+  const r=++run;f.page=1;
+  main.innerHTML='<p class="msg soft">Chargement du catalogue…</p>';
+  try{
+    const [g,d]=await Promise.all([genreList(f.type),query()]);if(r!==run)return;
+    const opt=(v,l,c)=>`<option value="${v}"${String(v)===String(c)?' selected':''}>${esc(l)}</option>`;
+    main.innerHTML=`<h1>Catalogue</h1><div class="bar">
+    <select data-f="type" aria-label="Type">${opt('movie','Films',f.type)}${opt('tv','Séries',f.type)}</select>
+    <select data-f="sort" aria-label="Tri">${opt('trend','En ce moment',f.sort)}${opt('new','Dernières sorties',f.sort)}${opt('soon','Bientôt',f.sort)}${opt('best','Les mieux notés',f.sort)}</select>
+    <select data-f="genre" aria-label="Genre">${opt('','Tous les genres',f.genre)}${g.map(x=>opt(x.id,x.name,f.genre)).join('')}</select>${mineBtn()}</div>
+    <div class="grid" id="grid">${d.results.map(x=>card(norm(x,f.type))).join('')}</div>${d.results.length?'':'<p class="msg">Rien dans cette sélection. Essaie un autre genre.</p>'}
+    ${d.total_pages>1?'<button class="btn more" data-act="more">Voir plus</button>':''}`;
+  }catch(e){if(r===run)fail(e)}
+}
+async function more(b){
+  const r=run;b.disabled=true;f.page++;
+  try{const d=await query();if(r!==run)return;
+    const seen=new Set([...document.querySelectorAll('#grid [data-card]')].map(x=>x.dataset.card));
+    $('#grid').insertAdjacentHTML('beforeend',d.results.map(x=>norm(x,f.type)).filter(o=>!seen.has(kOf(o))).map(o=>card(o)).join(''));
+    if(f.page>=Math.min(d.total_pages,500))b.remove();
+  }catch(e){if(r===run){f.page--;toast(e.message)}}
+  b.disabled=false;
+}
+async function searchView(){
+  const r=++run,q=$('#search').value.trim();
+  try{const d=await api('/search/multi',{query:q,include_adult:false});if(r!==run)return;
+    const l=d.results.filter(x=>x.media_type==='movie'||x.media_type==='tv');
+    main.innerHTML=`<h1>Résultats pour « ${esc(q)} »</h1><br>${l.length?`<div class="grid">${l.map(x=>card(norm(x))).join('')}</div>`:'<p>Aucun film ni série trouvé. Vérifie l’orthographe ou essaie le titre original.</p>'}`;
+  }catch(e){if(r===run)fail(e)}
+}
+/* Rapproche les genres des séries de ceux des films */
+const G={10759:[28,12],10765:[878,14],10768:[10752]}, gs=o=>(o.genres||[]).flatMap(g=>G[g]||[g]);
+const like=o=>({love:3,ok:1.5,no:-2})[o.rate]??(prefs.journal?.[kOf(o)]?.e?.includes('bored')?-1:1);
+const EMO={laugh:'Rire',cry:'Pleurer',fear:'Frissonner',think:'Réfléchir',cosy:'Réconforter',bored:'M’ennuyer'};
+let emo='';
+let recent=String(read('mfs.recent',2)); // âge maximal en années, 0 = toutes les époques
+const cutoff=()=>{if(recent==='0')return'';const d=new Date();d.setFullYear(d.getFullYear()-recent);return d.toISOString().slice(0,10)};
+/* Sorties récentes dans les genres préférés, en complément des titres similaires */
+/* Plateformes */
+let onlyMine=read('mfs.onlymine',true);
+const useMine=()=>onlyMine&&!!prefs.prov?.length, provQ=()=>({watch_region:'FR',with_watch_providers:prefs.prov.join('|'),with_watch_monetization_types:'flatrate|free|ads'});
+const mineBtn=()=>prefs.prov?.length?`<button class="btn ${onlyMine?'on':''}" data-act="onlymine" aria-pressed="${onlyMine}">Mes plateformes</button>`:'<button class="btn" data-view="platforms">Choisir mes plateformes</button>';
+async function onMine(o){
+  const k='wp:'+kOf(o);if(!memo.has(k)){const x=(await api(`/${o.t}/${o.id}/watch/providers`)).results?.FR||{};memo.set(k,['flatrate','free','ads'].flatMap(t=>(x[t]||[]).map(p=>p.provider_id)))}
+  return memo.get(k).some(i=>prefs.prov.includes(i));
+}
+/* Acteurs et réalisateurs des titres préférés */
+async function people(seeds,min){
+  const w=new Map();
+  await Promise.allSettled(seeds.slice(0,12).map(async s=>{const k='cr:'+kOf(s);if(!memo.has(k))memo.set(k,await api(`/${s.t}/${s.id}/credits`));const c=memo.get(k);
+    const add=(p,x,dir)=>{const y=w.get(p.id)||{id:p.id,name:p.name,n:0,dir};y.n+=x;w.set(p.id,y)};
+    (c.cast||[]).slice(0,4).forEach((p,i)=>add(p,like(s)*(1-i*.15)));(c.crew||[]).filter(p=>p.job==='Director').forEach(p=>add(p,like(s)*1.2,true))}));
+  const top=[...w.values()].filter(p=>p.n>=2.5).sort((a,b)=>b.n-a.n).slice(0,5);
+  const got=await Promise.allSettled(top.map(async p=>{const k=['pp',p.id,min].join();if(!memo.has(k))memo.set(k,(await api('/discover/movie',{[p.dir?'with_crew':'with_cast']:p.id,sort_by:'popularity.desc','vote_count.gte':10,'primary_release_date.gte':min,'primary_release_date.lte':today(),include_adult:false})).results);
+    return memo.get(k).slice(0,8).map((raw,n)=>({o:norm(raw,'movie'),n,b:1,why:(p.dir?'De ':'Avec ')+p.name}))}));
+  return got.flatMap(x=>x.status==='fulfilled'?x.value:[]);
+}
+async function fresh(t,taste,min){
+  const all=await genreList(t),val=g=>Math.max(...(G[g.id]||[g.id]).map(x=>taste[x]||0));
+  const top=all.filter(g=>val(g)>0).sort((a,b)=>val(b)-val(a)).slice(0,3);if(!top.length)return[];
+  const d=t==='movie'?'primary_release_date':'first_air_date',mp=useMine()?provQ():{},k=['fresh',t,min,mp.with_watch_providers,...top.map(g=>g.id)].join();
+  if(!memo.has(k)){const q={with_genres:top.map(g=>g.id).join('|'),sort_by:'popularity.desc','vote_count.gte':10,[d+'.gte']:min,[d+'.lte']:today(),include_adult:false,...mp};
+    memo.set(k,(await Promise.all([1,2,3].map(page=>api('/discover/'+t,{...q,page})))).flatMap(x=>x.results))}
+  return memo.get(k).map((raw,n)=>{const o=norm(raw,t),g=top.find(g=>o.genres.includes(g.id))||top[0];return{o,n,why:'Récent dans un genre que tu regardes : '+g.name}});
+}
+async function foryou(){
+  const r=++run,every=Object.values(lib).filter(o=>['seen','progress'].includes(state(o))),felt=new Set(every.flatMap(o=>prefs.journal?.[kOf(o)]?.e||[]));if(emo&&!felt.has(emo))emo='';
+  const seen=emo?every.filter(o=>prefs.journal?.[kOf(o)]?.e?.includes(emo)):every;
+  if(!seen.length){main.innerHTML='<div class="msg"><h1>Pour toi</h1><p>Coche quelques films ou épisodes que tu as vus. Les suggestions se construisent à partir de là, et s’affinent quand tu donnes ton avis.</p><button class="btn main" data-view="discover">Ouvrir le catalogue</button></div>';return}
+  main.innerHTML='<p class="msg soft">Recherche de suggestions…</p>';
+  const taste={};for(const o of seen)for(const g of gs(o))taste[g]=(taste[g]||0)+like(o);
+  const mx=Math.max(1,...Object.values(taste).map(Math.abs));
+  const seeds=seen.filter(o=>like(o)>0).sort((a,b)=>like(b)-like(a)||(b.at||0)-(a.at||0)).slice(0,15);
+  const got=await Promise.allSettled(seeds.map(async o=>{const k=kOf(o);if(!memo.has(k))memo.set(k,(await api(`/${o.t}/${o.id}/recommendations`)).results);return memo.get(k)}));
+  const min=cutoff(),now=today(),extra=min?(await Promise.allSettled(['movie','tv'].map(t=>fresh(t,taste,min)))).flatMap(x=>x.status==='fulfilled'?x.value:[]):[];
+  extra.unshift(...await people(seeds,min));
+  if(r!==run)return;
+  if(!extra.length&&seeds.length&&got.every(x=>x.status==='rejected'))return fail(got[0].reason);
+  const pool=new Map();
+  got.forEach((x,i)=>{if(x.status!=='fulfilled')return;const s=seeds[i];
+    x.value.forEach((raw,n)=>{const o=norm(raw,raw.media_type||s.t),k=kOf(o);
+      if(lib[k]||hidden[k]||o.votes<(min?10:20)||(min&&(o.date<min||o.date>now)))return;
+      const c=pool.get(k)||{o,score:0,why:'',w:0},w=like(s)*(1-n/40);c.score+=w;if(w>c.w){c.w=w;c.why='Parce que tu as vu '+s.title}pool.set(k,c)})});
+  for(const {o,n,why,b} of extra){const k=kOf(o),c=pool.get(k);if(lib[k]||hidden[k])continue;if(!c)pool.set(k,{o,score:b?1.6*(1-n/20):.8*(1-n/60),why,w:0});else if(b&&!c.b){c.score+=.8;c.b=1}}
+  let list=[...pool.values()].filter(c=>!onlyPlex||inPlex(kOf(c.o)));
+  for(const c of list){const g=gs(c.o);c.score+=(g.length?g.reduce((a,x)=>a+(taste[x]||0)/mx,0)/g.length:0)*2+c.o.vote/10}
+  list.sort((a,b)=>b.score-a.score);
+  if(useMine()){list=list.slice(0,90);await each(list,async c=>{try{c.ok=await onMine(c.o)}catch{}},8);if(r!==run)return;list=list.filter(c=>c.ok)}
+  const sec=(t,l)=>l.length?`<h2>${t}</h2><div class="grid">${l.slice(0,18).map(c=>card(c.o,c.why)).join('')}</div>`:'';
+  main.innerHTML=`<h1>Pour toi</h1><p class="soft">${emo?`D’après les titres qui t’ont fait ${EMO[emo].toLowerCase()}.`:'D’après ce que tu as vu et tes avis.'}</p><div class="bar">${[...felt].some(e=>e!=='bored')?`<select data-emo aria-label="Effet recherché"><option value="">Peu importe l’effet</option>${Object.entries(EMO).filter(([i])=>i!=='bored'&&felt.has(i)).map(([i,n])=>`<option value="${i}"${i===emo?' selected':''}>Pour ${n.toLowerCase()}</option>`).join('')}</select>`:''}<select data-recent aria-label="Période de sortie">${[['1','Sortis depuis 1 an'],['2','Sortis depuis 2 ans'],['5','Sortis depuis 5 ans'],['0','Toutes les époques']].map(([v,l])=>`<option value="${v}"${v===recent?' selected':''}>${l}</option>`).join('')}</select>${mineBtn()}${Object.keys(plexLib).length?`<button class="btn ${onlyPlex?'on':''}" data-act="onlyplex" aria-pressed="${onlyPlex}">Seulement sur mon Plex</button>`:''}</div>${list.length?sec('Films',list.filter(c=>c.o.t==='movie'))+sec('Séries',list.filter(c=>c.o.t==='tv')):`<p>${onlyPlex?'Aucune suggestion n’est disponible sur ton Plex pour l’instant.':'Rien à te proposer avec ces choix. Élargis la période, désactive « Mes plateformes » ou coche d’autres titres que tu as aimés.'}</p>`}`;
+}
+const relist=()=>{if(['mine','next'].includes(view)&&!dlg.open)render()};
+const dayOf=s=>{const n=Math.round((new Date(s+'T12:00')-new Date(today()+'T12:00'))/864e5),d=new Date(s+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',...(n>300?{year:'numeric'}:{})});return n===1?'Demain':d[0].toUpperCase()+d.slice(1)};
+/* Titres de « À voir » qui arrivent sur mes plateformes. Le premier passage sert de point de départ, sans alerte. */
+let arrBusy=false;
+async function checkArrivals(){
+  if(arrBusy||!key||!prefs.prov?.length)return;arrBusy=true;
+  try{
+    const av=read('mfs.avail',{}),arr=read('mfs.arr',{}),want=Object.entries(lib).filter(([,o])=>state(o)==='want').sort((a,b)=>(b[1].at||0)-(a[1].at||0)).slice(0,200),keep={};let n=0,first='';
+    for(const [k] of want)if(av[k])keep[k]=av[k];
+    const due=want.filter(([k])=>!keep[k]||Date.now()-keep[k].t>864e5);
+    await each(due,async([k,o])=>{let x;try{x=(await api(`/${o.t}/${o.id}/watch/providers`)).results?.FR||{}}catch{return}
+      const ids=[...new Set(['flatrate','free','ads'].flatMap(t=>(x[t]||[]).map(p=>p.provider_id)))],was=keep[k],on=l=>l.filter(i=>prefs.prov.includes(i));
+      if(was&&!on(was.p).length&&on(ids).length){arr[k]={p:on(ids)[0],d:today()};n++;first=o.title}
+      keep[k]={p:ids,t:Date.now()}},5);
+    const min=new Date(Date.now()-21*864e5).toISOString().slice(0,10);for(const k in arr)if(arr[k].d<min)delete arr[k];
+    if(due.length){store.setItem('mfs.avail',JSON.stringify(keep));store.setItem('mfs.arr',JSON.stringify(arr))}
+    if(n){try{await provGroups()}catch{}toast(n>1?`${n} titres de ta liste arrivent sur tes plateformes`:`« ${first} » arrive sur une de tes plateformes`);if(view==='next'&&!dlg.open)nextView()}
+  }finally{arrBusy=false}
+}
+function arrivals(){return Object.entries(read('mfs.arr',{})).filter(([k])=>lib[k]&&state(lib[k])==='want').sort((a,b)=>a[1].d<b[1].d?1:-1).map(([k,x])=>{const o=lib[k];if(!items.has(k))items.set(k,o);return{o,x}})}
+const provName=id=>(memo.get('groups')||[]).find(g=>g.ids.has(id))?.n||'';
+
+/* Planning de la semaine */
+const isoAdd=n=>{const d=new Date(today()+'T12:00');d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const SLOTS=[[0,'Pas libre'],[30,'30 min'],[60,'1 h'],[90,'1 h 30'],[120,'2 h'],[150,'2 h 30'],[180,'3 h'],[240,'4 h']];
+const weekDone=x=>{const o=lib[x.k];return !!o&&(x.s?has(o,x.s,x.e):!!o.seen)};
+const weekLine=x=>{const o=lib[x.k];return o?`<div class="saga"><button data-act="open" data-k="${x.k}"><strong>${esc(o.title)}</strong><br><span class="soft">${x.s?`Saison ${x.s}, épisode ${x.e}`:'Film'}, ${x.m} min</span></button>${weekDone(x)?'<span class="soft">✓ Vu</span>':x.s?`<button class="btn" data-act="next" data-k="${x.k}" data-s="${x.s}" data-e="${x.e}">Vu</button>`:`<button class="btn" data-act="seen" data-k="${x.k}">Vu</button>`}</div>`:''};
+const weekPlan=()=>(prefs.week?.plan||[]).filter(x=>x.d>=today()&&x.l.some(y=>lib[y.k]));
+function weekView(){
+  run++;const w=prefs.week||{},sl=w.slots||{},pl=weekPlan();
+  for(const x of pl)for(const y of x.l)if(lib[y.k]&&!items.has(y.k))items.set(y.k,lib[y.k]);
+  main.innerHTML=`<button class="btn" data-view="next">Retour à « À suivre »</button><br><br><h1>Planning de la semaine</h1><p>Indique le temps que tu as chaque soir. Le site choisit dans tes séries en cours, tes objectifs et ta liste « À voir ».</p>
+  <div class="slots">${[...Array(7).keys()].map(i=>{const d=isoAdd(i),wd=new Date(d+'T12:00').getDay();return `<label>${i?dayOf(d):'Ce soir'}<select data-slot="${wd}">${SLOTS.map(([v,t])=>`<option value="${v}"${v===(sl[wd]||0)?' selected':''}>${t}</option>`).join('')}</select></label>`}).join('')}<label>Je commence vers<input type="time" data-start value="${esc(w.start||'20:30')}"></label></div>
+  <div class="row"><button class="btn main" data-act="weekgo">${pl.length?'Refaire mon planning':'Préparer mon planning'}</button>${pl.length?'<button class="btn" data-act="weekics">Ajouter à mon calendrier</button>':''}</div><p id="weekmsg" role="status"></p>
+  ${pl.map(x=>{const l=x.l.filter(y=>lib[y.k]);return `<h2>${x.d===today()?'Ce soir':dayOf(x.d)}</h2><p class="soft">${l.reduce((a,y)=>a+y.m,0)} min sur ${x.t} min disponibles</p>${l.map(weekLine).join('')}`}).join('')}`;
+}
+async function weekGo(){
+  const r=++run,sl=prefs.week?.slots||{},days=[...Array(7).keys()].map(i=>{const d=isoAdd(i);return{d,t:sl[new Date(d+'T12:00').getDay()]||0,l:[]}}).filter(x=>x.t);
+  const say=t=>{const e=$('#weekmsg');if(e)e.textContent=t};
+  if(!days.length)return say('Choisis au moins un soir où tu as du temps.');
+  say('Je prépare ton planning…');
+  const left=x=>x.t-x.l.reduce((a,y)=>a+y.m,0),tv=Object.values(lib).filter(o=>o.t==='tv'&&o.rate!=='no'),now=today();
+  // Séries : objectifs d’abord, puis nouveautés, puis les plus récemment regardées ; celles jamais commencées en dernier
+  const goal=o=>{const g=prefs.goals?.[kOf(o)];return g&&g.d>=now?g.d:''},recent=new Date(Date.now()-14*864e5).toISOString().slice(0,10);
+  const q=tv.filter(o=>['progress','want'].includes(state(o))||state(o)==='seen'&&(o.soon||[]).some(([d])=>d>now&&d<=isoAdd(6))).map(o=>({o,k:kOf(o),m:o.dur||45,n:0,
+    eps:[...airedList(o).filter(([s,e])=>!has(o,s,e)).map(([s,e])=>[+s,+e,'']),...(o.soon||[]).filter(([d,s])=>d>now&&+s>0).map(([d,s,e])=>[+s,+e,d])],
+    w:(goal(o)?0:state(o)==='want'?1e6:o.lastDate>=recent?1e4:2e4)+Math.min(5e3,(Date.now()-(o.at||0))/864e5)})).filter(x=>x.eps.length);
+  // Un film de la liste, le soir où il y a le plus de temps
+  let films=Object.values(lib).filter(o=>o.t==='movie'&&state(o)==='want'&&o.date&&o.date<=now).sort(()=>Math.random()-.5).slice(0,12);
+  const big=days.reduce((a,x)=>x.t>a.t?x:a),pick=[];
+  try{
+    if(big.t>=90)for(const o of films){
+      if(!o.dur)try{o.dur=(await api('/movie/'+o.id)).runtime||0}catch(e){if(e.auth)throw e;continue}
+      if(!o.dur||o.dur>big.t)continue;
+      if(useMine()&&!inPlex(kOf(o)))try{if(!await onMine(o))continue}catch{continue}
+      pick.push(o);break;
+    }
+  }catch(e){if(r===run)say(e.message);return}
+  if(r!==run)return;
+  if(pick[0])big.l.push({k:kOf(pick[0]),m:pick[0].dur});
+  for(const x of days){
+    const used=new Set();
+    for(;;){
+      const c=q.filter(y=>!used.has(y.k)&&y.eps.length&&y.m<=left(x)&&(!y.eps[0][2]||y.eps[0][2]<=x.d)).sort((a,b)=>(a.w>=1e6)-(b.w>=1e6)||(a.w<1e4&&goal(a.o)?0:1)-(b.w<1e4&&goal(b.o)?0:1)||a.n-b.n||a.w-b.w)[0];if(!c)break;
+      used.add(c.k);let n=0;
+      while(n<3&&c.eps.length&&c.m<=left(x)&&(!c.eps[0][2]||c.eps[0][2]<=x.d)){const [s,e]=c.eps.shift();x.l.push({k:c.k,s,e,m:c.m});n++;c.n++}
+    }
+  }
+  const plan=days.filter(x=>x.l.length);
+  if(!plan.length)return say('Rien ne tient dans le temps indiqué. Allonge une soirée, ou ajoute des titres à ta liste « À voir ».');
+  prefs.week={...(prefs.week||{}),plan};save();if(view==='week')weekView();
+}
+function weekIcs(){
+  const e=t=>String(t).replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/\r?\n/g,'\\n'),p=n=>String(n).padStart(2,'0'),f=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+  const enc=new TextEncoder(),fold=l=>{let o='',n=0;for(const c of l){const b=enc.encode(c).length;if(n+b>73){o+='\r\n ';n=1}o+=c;n+=b}return o};
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mes films et series//FR','CALSCALE:GREGORIAN'];
+  for(const x of weekPlan()){let t=new Date(x.d+'T'+(prefs.week.start||'20:30')+':00');
+    for(const y of x.l){const o=lib[y.k];if(!o)continue;const z=new Date(+t+y.m*6e4);if(!weekDone(y))L.push('BEGIN:VEVENT',`UID:${x.d}-${y.k.replace(':','-')}-${y.s||0}-${y.e||0}@mes-films`,'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(t),'DTEND:'+f(z),'SUMMARY:'+e(o.title+(y.s?` S${y.s} É${y.e}`:'')),'END:VEVENT');t=z}}
+  L.push('END:VCALENDAR');
+  const u=URL.createObjectURL(new Blob([L.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download='planning-series.ics';l.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);
+  toast('Ouvre le fichier téléchargé pour l’ajouter à ton calendrier');
+}
+function memories(){
+  const t=dayN(Date.now()),spans=[[182,'Il y a six mois']];for(let y=1;y<=15;y++)spans.push([Math.round(y*365.25),y===1?'Il y a un an':`Il y a ${y} ans`]);
+  const out=[];for(const [k,o] of Object.entries(lib)){if(!items.has(k))items.set(k,o);const days=o.t==='movie'?(o.seen?[dayN(o.at)]:[]):Object.values(o.eps||{}).flatMap(x=>Object.values(x));
+    const m=spans.find(([n])=>days.some(d=>d>1&&Math.abs(t-n-d)<=3));if(m)out.push({k,o,when:m[1],s:(prefs.journal?.[k]?.n?2:0)+(o.rate==='love'?1:0)})}
+  return out.sort((a,b)=>b.s-a.s).slice(0,3);
+}
+function nextView(){
+  run++;
+  const now=today(),old=new Date(Date.now()-14*864e5).toISOString().slice(0,10),tv=Object.entries(lib).filter(([,o])=>o.t==='tv'&&o.rate!=='no').map(([k,o])=>{if(!items.has(k))items.set(k,o);return o});
+  const going=tv.filter(o=>state(o)==='progress').sort((a,b)=>(b.at||0)-(a.at||0));
+  const isNew=o=>{const a=airedList(o),l=a[a.length-1];return o.lastDate>=old&&l&&!has(o,...l)};
+  const news=going.filter(isNew).sort((a,b)=>a.lastDate<b.lastDate?1:-1),notNew=going.filter(o=>!isNew(o)),rec=Date.now()-60*864e5,rest=notNew.filter(o=>(o.at||0)>=rec),left=notNew.filter(o=>(o.at||0)<rec);
+  // Saisons à venir : celles qui ont une date d’abord, puis celles annoncées sans date
+  const prem=tv.filter(o=>state(o)).map(o=>{const x=(o.soon||[]).find(([d,,e])=>d>now&&+e===1);return x?{o,n:+x[1],d:x[0]}:o.ns?{o,n:o.ns.n,d:o.ns.d>now?o.ns.d:''}:null}).filter(Boolean).sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:1),inPrem=new Set(prem.map(x=>kOf(x.o)+'|'+x.n));
+  const todo=tv.filter(o=>state(o)==='want'&&airedList(o).length).sort((a,b)=>(b.at||0)-(a.at||0)),wait=tv.filter(o=>state(o)==='seen'&&o.ret&&!prem.some(x=>x.o===o)&&!(o.soon||[]).some(([d])=>d>now));
+  const away=d=>{const n=Math.round((new Date(d+'T12:00')-new Date(now+'T12:00'))/864e5);return n===1?'demain':n<60?`dans ${n} jours`:`dans ${Math.round(n/30.4)} mois`};
+  const row=(o,t)=>`<button class="calrow" data-act="open" data-k="${kOf(o)}">${o.poster?`<img loading="lazy" alt="" src="${IMG}w92${esc(o.poster)}">`:'<span class="noimg"></span>'}<span><strong>${esc(o.title)}</strong><br><span class="soft">${t}</span></span></button>`;
+  const rows=(t,l,fn,p='')=>l.length?`<h2>${t}</h2>${p}<div class="cal">${l.slice(0,10).map(fn).join('')}</div>${l.length>10?`<details><summary>Voir les autres<span>${l.length-10}</span></summary><div class="cal">${l.slice(10).map(fn).join('')}</div></details>`:''}`:'';
+  const days=new Map();
+  for(const o of tv)if(state(o))for(const [d,s,e] of o.soon||[]){if(d<=now)continue;if(!days.has(d))days.set(d,new Map());const m=days.get(d),k=kOf(o)+'|'+(+s);if(inPrem.has(k))continue;if(!m.has(k))m.set(k,{o,s,e:[]});m.get(k).e.push(e)}
+  const cal=[...days].filter(([,m])=>m.size).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,20);
+  const grid=(t,l,p='')=>l.length?`<h2>${t}</h2>${p}<div class="grid">${l.slice(0,12).map(o=>card(o)).join('')}</div>${l.length>12?`<details><summary>Voir les autres<span>${l.length-12}</span></summary><div class="grid" style="padding:14px 0">${l.slice(12).map(o=>card(o)).join('')}</div></details>`:''}`:'';
+  const goals=Object.keys(prefs.goals||{}).filter(k=>lib[k]),goalH=goals.length?`<h2>Mes objectifs</h2>${goals.map(k=>`<div class="goal"><button class="rowlink" style="border:0;padding:0" data-act="goalopen" data-k="${k}"><strong>${esc(lib[k].title)}</strong></button>${goalText(k,lib[k])}</div>`).join('')}`:'';
+  const ton=weekPlan().find(x=>x.d===now);if(ton)for(const y of ton.l)if(lib[y.k]&&!items.has(y.k))items.set(y.k,lib[y.k]);
+  if(arrivals().length&&key&&!memo.has('groups'))provGroups().then(()=>{if(view==='next'&&!dlg.open)nextView()}).catch(()=>{});
+  const mem=memories(),memH=mem.length?`<h2>Souvenirs</h2><div class="cal">${mem.map(({k,o,when})=>{const j=prefs.journal?.[k];return `<button class="calrow" data-act="open" data-k="${k}">${o.poster?`<img loading="lazy" alt="" src="${IMG}w92${esc(o.poster)}">`:'<span class="noimg"></span>'}<span>${when}, tu regardais <strong>${esc(o.title)}</strong>${j?.n?`<br><span class="soft">« ${esc(j.n)} »</span>`:j?.e?.length?`<br><span class="soft">${esc(j.e.map(i=>EMO[i]).filter(Boolean).join(', '))}</span>`:''}</span></button>`}).join('')}</div>`:'';
+  main.innerHTML=`<h1>À suivre</h1>`+(tv.some(o=>state(o))||goals.length||mem.length||ton||arrivals().length?
+    `<button class="btn" data-view="week">Planning de la semaine</button>`+(ton?`<h2>Ce soir au programme</h2>${ton.l.map(weekLine).join('')}`:'')+rows('Ça vient d’arriver chez toi',arrivals(),({o,x})=>row(o,(n=>n?`Disponible sur ${esc(n)}`:'Disponible sur une de tes plateformes')(provName(x.p))+`, repéré le ${frDate(x.d)}`))
+    +goalH+grid('Nouveaux épisodes',news,'<p class="soft">Sortis ces deux dernières semaines.</p>')+grid(news.length?'Reprendre':'Continuer à regarder',rest)
+    +(going.length?'':'<p>Tu es à jour dans toutes tes séries.</p>')
+    +rows('Nouvelles saisons à venir',prem,({o,n,d})=>row(o,'Saison '+n+(d?`, le ${frDate(d)} (${away(d)})`:', date pas encore annoncée')+(state(o)==='progress'?`. Il te reste ${(p=>p.total-p.done)(prog(o))} épisode${prog(o).total-prog(o).done>1?'s':''} avant.`:'')))
+    +(cal.length?`<h2>Prochains épisodes</h2><div class="cal">${cal.map(([d,m])=>`<h3>${dayOf(d)}</h3>${[...m.values()].map(({o,s,e})=>`<button class="calrow" data-act="open" data-k="${kOf(o)}">${o.poster?`<img loading="lazy" alt="" src="${IMG}w92${esc(o.poster)}">`:'<span class="noimg"></span>'}<span><strong>${esc(o.title)}</strong><br><span class="soft">Saison ${+s}, épisode${e.length>1?`s ${+e[0]} à ${+e[e.length-1]}`:' '+(+e[0])}</span></span></button>`).join('')}`).join('')}</div>`:'')
+    +grid('Séries pas terminées',left,'<p class="soft">Tu n’y as pas touché depuis plus de deux mois.</p>')+grid('Pas encore commencées',todo,'<p class="soft">Les séries de ta liste « À voir ».</p>')
+    +rows('En attente d’une suite',wait,o=>row(o,'Tu es à jour. La série continue, mais la suite n’est pas encore annoncée.'))+memH
+    :`<p>Coche les épisodes d’une série que tu regardes : tu retrouveras ici le prochain à voir et les dates de sortie des suivants.</p><button class="btn main" data-view="discover">Ouvrir le catalogue</button>`);
+}
+function mine(){
+  run++;
+  const all=Object.entries(lib).map(([k,o])=>{if(!items.has(k))items.set(k,o);return o}).sort((a,b)=>(b.at||0)-(a.at||0));
+  const T={progress:['En cours','Aucune série en cours. Coche un épisode et elle apparaîtra ici.'],want:['À voir','Rien à voir pour l’instant. Ajoute des titres depuis leur fiche.'],seen:['Vus','Rien de coché pour l’instant. Cherche un titre que tu as vu.']};
+  const lists=prefs.lists||{},li=mineTab.startsWith('l:')?mineTab.slice(2):'';if(li&&!lists[li])mineTab='progress';
+  const cur=lists[li],by=s=>all.filter(o=>state(o)===s),l=cur?Object.entries(cur.i).map(([k,o])=>{if(!items.has(k))items.set(k,o);return items.get(k)}):by(mineTab);
+  const eps=all.reduce((n,o)=>n+(o.t==='tv'?Object.values(o.eps||{}).reduce((a,s)=>a+Object.keys(s).length,0):0),0);
+  const sec=(t,x)=>x.length?`<h2>${t}</h2><div class="grid">${x.map(o=>card(o)).join('')}</div>`:'',tab=(id,n,c)=>`<button class="btn ${id===mineTab?'main':''}" data-act="tab" data-t="${esc(id)}" aria-pressed="${id===mineTab}">${esc(n)} (${c})</button>`;
+  main.innerHTML=`<h1>Ma liste</h1><p class="soft">${(n=>n+(n>1?' films vus':' film vu'))(all.filter(o=>o.seen).length)}, ${eps} ${eps>1?'épisodes vus':'épisode vu'}</p><button class="btn" data-view="stats">Mes statistiques</button>
+  <div class="bar">${Object.keys(T).map(s=>tab(s,T[s][0],by(s).length)).join('')}${Object.entries(lists).map(([i,x])=>tab('l:'+i,x.n,Object.keys(x.i).length)).join('')}</div>
+  ${cur?'<div class="row"><button class="btn" data-act="listname">Renommer cette liste</button><button class="btn" data-act="listdel">Supprimer cette liste</button></div>':''}
+  ${l.length?sec('Séries',l.filter(o=>o.t==='tv'))+sec('Films',l.filter(o=>o.t==='movie')):`<p>${cur?'Cette liste est vide. Ajoute des titres depuis leur fiche.':T[mineTab][1]}</p>`}${cur?'':'<p class="soft"><br>Pour créer une liste personnalisée, ouvre la fiche d’un film ou d’une série.</p>'}`;
+}
+/* Réglages */
+function settingsView(){
+  run++;const n=prefs.prov?.length,row=(a,t,d)=>`<button class="rowlink" ${a}><strong>${t}</strong><span class="soft">${esc(d)}</span></button>`;
+  main.innerHTML=`<h1>Réglages</h1><div class="rows">${row('data-view="platforms"','Mes plateformes',n?'Catalogue et suggestions limités à tes abonnements':'Choisis tes abonnements : Netflix, Prime Video, Disney+…')}
+  ${row('data-view="subs"','Mes abonnements valent-ils le coup ?','Ce que te coûte vraiment une heure de visionnage')}${row('data-view="plex"','Plex',px.token?'Connecté':'Cocher automatiquement ce que tu regardes')}${row('data-view="netflix"','Netflix','Importer ton historique')}${row('data-view="cloud"','JSONBin',cl.bin?'Relié':'Retrouver ta liste sur tous tes appareils')}
+  ${row('data-act="export"','Sauvegarder ma liste','Télécharge un fichier avec toute ta liste')}${row('data-act="import"','Restaurer une sauvegarde','Remplace ta liste par celle d’un fichier')}${row('data-act="key"','Clé TMDB',key?'Enregistrée':'À ajouter pour afficher le catalogue')}${row('data-act="lock"','Se déconnecter','Redemande le mot de passe sur cet appareil')}</div>`;
+}
+async function provGroups(){
+  if(memo.has('groups'))return memo.get('groups');
+  const x=(await Promise.all(['movie','tv'].map(t=>api('/watch/providers/'+t,{watch_region:'FR'})))).flatMap(x=>x.results||[]),g=new Map();
+  for(const p of x.sort((a,b)=>(a.display_priorities?.FR??a.display_priority??999)-(b.display_priorities?.FR??b.display_priority??999))){const n=p.provider_name.replace(/\s+(standard\s+|basic\s+)?with ads$/i,'').trim(),e=g.get(n)||{n,ids:new Set(),logo:p.logo_path};e.ids.add(p.provider_id);g.set(n,e)}
+  memo.set('groups',[...g.values()]);return memo.get('groups');
+}
+/* Rentabilité des abonnements, sur 90 jours */
+async function subsView(){
+  const r=++run,head=back+'<h1>Mes abonnements valent-ils le coup ?</h1>';
+  if(!prefs.prov?.length){main.innerHTML=head+'<p>Choisis d’abord tes plateformes.</p><button class="btn main" data-view="platforms">Choisir mes plateformes</button>';return}
+  main.innerHTML=head+'<p class="soft">Calcul en cours…</p>';
+  try{
+    const mine=(await provGroups()).filter(g=>[...g.ids].some(i=>prefs.prov.includes(i))),since=dayN(Date.now())-90,seen=[],want=[];
+    for(const o of Object.values(lib)){
+      if(state(o)==='want')want.push(o);
+      if(o.t==='movie'){if(o.seen&&dayN(o.at)>=since)seen.push({o,n:1})}
+      else{const n=Object.values(o.eps||{}).flatMap(x=>Object.values(x)).filter(d=>d>=since).length;if(n)seen.push({o,n})}
+    }
+    const w=want.sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,80);
+    await each([...seen.map(x=>x.o),...w],async o=>{if(r!==run)return;try{await onMine(o);if(o.dur===undefined&&!w.includes(o)){if(o.t==='tv')await loadShow(o.id);else o.dur=(await api('/movie/'+o.id)).runtime||0}}catch(e){if(e.auth)throw e}},6);
+    if(r!==run)return;persist();
+    const on=(o,g)=>(memo.get('wp:'+kOf(o))||[]).some(i=>g.ids.has(i)),st=mine.map(g=>({g,m:0,titles:[],want:w.filter(o=>on(o,g)).length}));let other=0;
+    for(const {o,n} of seen){const l=st.filter(x=>on(o,x.g)),m=n*(o.dur||0);if(!l.length)other+=m;for(const x of l){x.m+=m/l.length;x.titles.push(o.title)}}
+    const eur=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'}),hr=m=>(m/60).toLocaleString('fr-FR',{maximumFractionDigits:1})+' h';
+    const total=st.reduce((a,x)=>a+(prefs.subs?.[x.g.n]||0),0);
+    main.innerHTML=head+`<p>Indique le prix de chaque abonnement. Le calcul porte sur les 90 derniers jours.</p>${st.map(x=>{const p=prefs.subs?.[x.g.n]||0,c=p&&x.m?p*3/(x.m/60):0,wt=`${x.want} titre${x.want>1?'s':''} de ta liste « À voir »`;
+      const v=!x.m?(x.want?`Rien regardé récemment, mais ${wt} t’y attend${x.want>1?'ent':''}.`:'Rien regardé récemment et rien qui t’y attende : tu pourrais mettre cet abonnement en pause.'):!p?'Ajoute le prix pour voir ce que te coûte une heure.':c>3?`Cher pour ce que tu y regardes : ${eur(c)} de l’heure.`:`Bien utilisé : ${eur(c)} de l’heure.`;
+      return `<div class="sub"><label><strong style="flex:1">${esc(x.g.n)}</strong><input type="number" min="0" max="200" step="0.01" inputmode="decimal" data-sub="${esc(x.g.n)}" value="${p||''}" aria-label="Prix mensuel de ${esc(x.g.n)}"> € par mois</label><p style="margin:8px 0 4px"><strong>${v}</strong></p><p class="soft" style="margin:0">${hr(x.m)} de visionnage possible, ${wt}${x.titles.length?'. '+esc(x.titles.slice(0,4).join(', ')):''}</p></div>`}).join('')}
+      ${total?`<p><br>Total : <strong>${eur(total)}</strong> par mois, soit ${eur(total*12)} par an.</p>`:''}${other?`<p class="soft">${hr(other)} regardées ne sont sur aucune de tes plateformes (Plex, télévision, cinéma…).</p>`:''}
+      <p class="soft">C’est une estimation : le site sait où un titre est disponible aujourd’hui, pas où tu l’as regardé. Un titre présent sur plusieurs plateformes est partagé entre elles. Si tu viens de cocher d’anciens titres d’un coup, ils comptent comme récents.</p>`;
+  }catch(e){if(r===run)fail(e)}
+}
+async function platformsView(){
+  const r=++run;main.innerHTML=back+'<h1>Mes plateformes</h1><p class="soft">Chargement…</p>';
+  try{
+    const groups=await provGroups();if(r!==run)return;
+    const on=new Set(prefs.prov||[]),l=groups,main1=l.slice(0,24),rest=l.slice(24),row=e=>`<label><input type="checkbox" data-prov="${[...e.ids].join()}"${[...e.ids].some(i=>on.has(i))?' checked':''}>${e.logo?`<img loading="lazy" alt="" src="${IMG}w92${esc(e.logo)}">`:''}${esc(e.n)}</label>`;
+    main.innerHTML=back+`<h1>Mes plateformes</h1><p>Coche tes abonnements. Le catalogue, les suggestions et « Ce soir » n’afficheront que ce que tu peux y regarder. Un bouton permet de tout réafficher.</p><div class="checks">${main1.map(row).join('')}</div>${rest.length?`<details><summary>Autres plateformes<span>${rest.length}</span></summary><div class="checks">${rest.map(row).join('')}</div></details>`:''}<p class="soft">Disponibilités en France, fournies par JustWatch.</p>`;
+  }catch(e){if(r===run)fail(e)}
+}
+/* Ce soir */
+const MOODS={any:['Surprends-moi','',''],fun:['Rire','35','35'],thrill:['Frissons','53|27|9648','9648|80'],action:['Action et aventure','28|12','10759'],love:['Émotion','18|10749','18'],sf:['Science-fiction et fantastique','878|14','10765'],family:['En famille','10751|16','10751|16']};
+const yAgo=n=>{const d=new Date();d.setFullYear(d.getFullYear()-n);return d.toISOString().slice(0,10)};
+const ERAS={any:['Toutes les époques'],new:['Récents (moins de 2 ans)',()=>yAgo(2)],y5:['Moins de 5 ans',()=>yAgo(5)],d10:['Années 2010',()=>'2010-01-01','2019-12-31'],d00:['Années 2000',()=>'2000-01-01','2009-12-31'],d90:['Années 90',()=>'1990-01-01','1999-12-31'],d80:['Années 80',()=>'1980-01-01','1989-12-31'],old:['Avant 1980',()=>'1900-01-01','1979-12-31']};
+const eraOf=()=>{const e=ERAS[tn.era];return[e[1]?.()||'',e[2]||today()]};
+let tn={type:'movie',time:'0',mood:'any',era:'any'},tnShown=new Set();
+function tonightView(body=''){
+  if(!body)run++;
+  const opt=(v,l,c)=>`<option value="${v}"${v===c?' selected':''}>${l}</option>`,times=tn.type==='movie'?[['0','Peu importe la durée'],['90','1 h 30 maximum'],['120','2 h maximum']]:[['0','Peu importe la durée'],['30','Épisodes de 30 min maximum'],['50','Épisodes de 50 min maximum']];
+  main.innerHTML=`<h1>Je regarde quoi ce soir ?</h1><div class="bar"><select data-tn="type" aria-label="Type">${opt('movie','Un film',tn.type)}${opt('tv','Une nouvelle série',tn.type)}</select><select data-tn="mood" aria-label="Envie">${Object.entries(MOODS).map(([k,m])=>opt(k,m[0],tn.mood)).join('')}</select><select data-tn="time" aria-label="Temps disponible">${times.map(([v,l])=>opt(v,l,tn.time)).join('')}</select><select data-tn="era" aria-label="Époque">${Object.entries(ERAS).map(([k,e])=>opt(k,e[0],tn.era)).join('')}</select>${mineBtn()}<button class="btn main" data-act="tngo">${tnShown.size?'D’autres idées':'Propose-moi 3 titres'}</button><button class="btn" data-act="duogo">Soirée à deux</button></div>${body}`;
+}
+async function tonightCands(r){
+  const {type:t,mood,time}=tn,g=MOODS[mood][t==='movie'?1:2],d=t==='movie'?'primary_release_date':'first_air_date',[from,to]=eraOf();
+  const q={sort_by:'popularity.desc','vote_count.gte':tn.era==='new'?50:150,...(from?{[d+'.gte']:from}:{}),'vote_average.gte':6.5,with_genres:g,[d+'.lte']:to,include_adult:false,...(time!=='0'?{'with_runtime.lte':time}:{}),...(t==='movie'?{'with_runtime.gte':60}:{}),...(useMine()?provQ():{})};
+  const one=await api('/discover/'+t,q),n=Math.min(one.total_pages||1,8),pg=[...Array(Math.max(n-1,0)).keys()].map(x=>x+2).sort(()=>Math.random()-.5).slice(0,2);
+  const more=(await Promise.all(pg.map(page=>api('/discover/'+t,{...q,page})))).flatMap(x=>x.results||[]);if(r!==run)return null;
+  const taste={};for(const o of Object.values(lib))if(['seen','progress'].includes(state(o)))for(const x of gs(o))taste[x]=(taste[x]||0)+like(o);
+  const mx=Math.max(1,...Object.values(taste).map(Math.abs)),aff=o=>{const x=gs(o);return x.length?x.reduce((a,i)=>a+(taste[i]||0)/mx,0)/x.length:0};
+  return [...(one.results||[]),...more].map(x=>({o:norm(x,t),ov:x.overview||''})).filter(({o},i,a)=>!hidden[kOf(o)]&&!tnShown.has(kOf(o))&&!lib[kOf(o)]&&a.findIndex(y=>y.o.id===o.id)===i).map(({o,ov})=>({o,ov,why:'Noté '+num(o.vote)+' / 10',s:aff(o)+Math.random()*1.2})).sort((a,b)=>b.s-a.s);
+}
+/* Soirée à deux : les propositions et les choix voyagent dans le lien, après le #, sans passer par un serveur */
+let duo=null;
+function duoView(){
+  run++;if(!duo){view='tonight';return tonightView()}
+  const {l,y}=duo;
+  if(!y)return voteUI(main,l,'Soirée à deux : à toi de voter',yes=>{duo.y=yes;if(view==='duo')duoView()});
+  main.innerHTML=`<div class="vote"><h1>Au tour de l’autre personne</h1><p>Tu as dit oui à ${y.length} titre${y.length>1?'s':''} sur ${l.length}. L’autre personne ne verra tes choix qu’à la fin.</p>${y.length?`<div class="row"><button class="btn main" data-act="duolink">Envoyer le lien</button><button class="btn" data-act="duohere">Voter sur ce téléphone</button></div><p class="soft">Avec le lien, il ne faut ni compte ni clé.</p>`:''}<div class="row"><button class="btn" data-act="duogo">Autres propositions</button></div></div>`;
+}
+async function duoGo(){
+  const r=++run;view='duo';main.innerHTML='<p class="msg soft">Préparation des propositions…</p>';
+  try{
+    const c=await tonightCands(r);if(!c||r!==run)return;
+    if(c.length<3){tnShown.clear();view='tonight';return tonightView('<p>Pas assez de titres avec ces choix. Change l’envie, la durée ou l’époque, ou désactive « Mes plateformes ».</p>')}
+    const cut=t=>t.length>150?t.slice(0,147).replace(/\s+\S*$/,'')+'…':t,pick=c.slice(0,12);pick.forEach(x=>tnShown.add(kOf(x.o)));
+    duo={l:pick.map(({o,ov})=>({t:o.title,y:(o.date||'').slice(0,4),p:o.poster,o:cut(ov)}))};duoView();
+  }catch(e){if(r===run)fail(e)}
+}
+async function duoLink(){
+  const z=(await zip(duo)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),base=location.protocol==='https:'?location.origin+location.pathname:'https://ludbcht.github.io/Series/',url=base+'#duo='+z;
+  try{if(navigator.share)await navigator.share({title:'Soirée à deux',text:'On regarde quoi ? Vote ici :',url});else{await navigator.clipboard.writeText(url);toast('Lien copié. Colle-le dans un message.')}}
+  catch(e){if(e.name!=='AbortError')prompt('Copie ce lien et envoie-le :',url)}
+}
+async function tonightGo(){
+  const r=++run,{type:t,mood,time}=tn,g=MOODS[mood][t==='movie'?1:2],gset=g?g.split('|').map(Number):[],ok=k=>!hidden[k]&&!tnShown.has(k),[from,to]=eraOf();
+  tonightView('<p class="soft">Je cherche…</p>');
+  try{
+    const cand=await tonightCands(r);if(!cand)return;
+    let mineW=null;
+    for(const [k,o] of Object.entries(lib).filter(([k,o])=>o.t===t&&state(o)==='want'&&ok(k)&&o.date&&o.date>=from&&o.date<=to&&(!g||o.genres?.some(x=>gset.includes(x)))).sort(()=>Math.random()-.5).slice(0,6)){
+      if(time!=='0'){if(!o.dur){const x=await api(`/${t}/${o.id}`);o.dur=x.runtime||x.episode_run_time?.[0]||0}if(!o.dur||o.dur>+time)continue}
+      if(useMine()&&!await onMine(o))continue;items.set(k,o);mineW={o,why:'Dans ta liste à voir'};break;
+    }
+    if(r!==run)return;
+    const pick=[...(mineW?[mineW]:[]),...cand].slice(0,3);pick.forEach(c=>tnShown.add(kOf(c.o)));
+    tonightView(pick.length?`<div class="grid">${pick.map(c=>card(c.o,c.why)).join('')}</div>`:'<p>Plus rien à proposer avec ces choix. Change l’envie, la durée ou l’époque, ou désactive « Mes plateformes ».</p>');
+    if(!pick.length)tnShown.clear();
+  }catch(e){if(r===run)fail(e)}
+}
+/* Statistiques */
+let stYear='all';
+async function statsView(){
+  const r=++run,all=Object.values(lib),need=all.filter(o=>o.dur===undefined&&(o.seen||anyEp(o)));
+  if(need.length&&key){
+    main.innerHTML='<h1>Mes statistiques</h1><p class="soft" id="stp">Calcul des durées…</p>';let n=0;
+    await each(need,async o=>{if(r!==run)return;try{if(o.t==='tv')await loadShow(o.id);else o.dur=(await api('/movie/'+o.id)).runtime||0}catch{}if(++n%10===0&&r===run&&$('#stp'))$('#stp').textContent=`Calcul des durées : ${n} sur ${need.length}…`},6);
+    persist();if(r!==run)return;
+  }
+  const names={};if(key)try{for(const t of ['movie','tv'])for(const g of await genreList(t))names[g.id]=g.name}catch{}if(r!==run)return;
+  const yr=ts=>new Date(ts).getFullYear(),years=new Set(),films=[],shows=[];let undated=0;
+  for(const o of all){
+    if(o.t==='movie'){if(!o.seen)continue;const y=o.at>1e9?yr(o.at):0;if(y)years.add(y);if(stYear==='all'||y===+stYear)films.push(o)}
+    else{let c=0;for(const s of Object.values(o.eps||{}))for(const v of Object.values(s)){const y=v>1?yr(v*864e5):0;if(y)years.add(y);else undated++;if(stYear==='all'||y===+stYear)c++}if(c)shows.push({o,c})}
+  }
+  const fm=films.reduce((a,o)=>a+(o.dur||0),0),sm=shows.reduce((a,x)=>a+x.c*(x.o.dur||0),0),eps=shows.reduce((a,x)=>a+x.c,0),h=m=>Math.round(m/60).toLocaleString('fr-FR')+' h',days=(fm+sm)/1440;
+  const gc={};for(const o of [...films,...shows.map(x=>x.o)])for(const g of o.genres||[])if(names[g])gc[names[g]]=(gc[names[g]]||0)+1;
+  const rows=l=>`<table>${l.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table>`,top=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([a,b])=>[a,b+(b>1?' titres':' titre')]),long=shows.sort((a,b)=>b.c*(b.o.dur||0)-a.c*(a.o.dur||0)).slice(0,5).map(x=>[x.o.title,`${x.c} épisode${x.c>1?'s':''}, ${h(x.c*(x.o.dur||0))}`]);
+  const loved=[...films,...shows.map(x=>x.o)].filter(o=>o.rate==='love').map(o=>o.title);
+  main.innerHTML=`<button class="btn" data-view="mine">Retour à ma liste</button><br><br><h1>Mes statistiques</h1><div class="bar"><select data-year aria-label="Année"><option value="all">Depuis toujours</option>${[...years].sort((a,b)=>b-a).map(y=>`<option${String(y)===stYear?' selected':''}>${y}</option>`).join('')}</select></div>
+  <div class="big"><div><strong>${h(fm+sm)}</strong>${days>=1?`soit ${days.toLocaleString('fr-FR',{maximumFractionDigits:1})} jours`:'devant l’écran'}</div><div><strong>${films.length}</strong>film${films.length>1?'s':''}, ${h(fm)}</div><div><strong>${eps}</strong>épisode${eps>1?'s':''}, ${h(sm)}</div></div>
+  ${top.length?'<h2>Genres les plus regardés</h2>'+rows(top):''}${long.length?'<h2>Séries les plus regardées</h2>'+rows(long):''}${loved.length?`<h2>Coups de cœur</h2><p>${esc(loved.slice(0,20).join(', '))}</p>`:''}
+  <p class="soft"><br>Les durées sont estimées à partir du catalogue. Les années suivent la date de visionnage de Plex ou Netflix, ou le jour où tu as coché le titre.${undated?` ${undated} épisode${undated>1?'s':''} coché${undated>1?'s':''} avant cette nouveauté n’${undated>1?'ont':'a'} pas de date et compte${undated>1?'nt':''} seulement dans « Depuis toujours ».`:''}</p>`;
+}
+/* Alerte de sauvegarde */
+let bnOff=0;
+function banner(){
+  const b=$('#banner'),n=Object.keys(lib).length;let t='';
+  if(n&&Date.now()-bnOff>864e5){
+    if(cl.bin){
+      if((cl.size||0)>85000)t=`Ta liste occupe ${Math.round(cl.size/1000)} Ko sur les 100 Ko d’un bin JSONBin gratuit. Fais une sauvegarde, il faudra bientôt trouver plus de place.`;
+      else if(cl.last&&Date.now()-cl.last>3*864e5&&clMsg&&clMsg!=='Synchronisation…')t='Ta liste n’est plus synchronisée depuis '+Math.floor((Date.now()-cl.last)/864e5)+' jours : '+clMsg;
+    }else if(n>=10&&Date.now()-(+store.getItem('mfs.lastbk')||0)>30*864e5)t='Ta liste existe seulement dans ce navigateur. Relie JSONBin ou fais une sauvegarde pour ne pas la perdre.';
+  }
+  b.hidden=!t;b.innerHTML=t?`<div><p>${esc(t)}</p><button class="btn" data-view="cloud">Voir JSONBin</button><button class="btn" data-act="export">Sauvegarder</button><button class="btn" data-act="bnoff">Plus tard</button></div>`:'';
+}
+/* Cherche les nouveaux épisodes des séries suivies, une fois par jour */
+async function refresh(){
+  if(!key)return;let news=0,done=0;
+  for(const o of Object.values(lib)){
+    if(o.t!=='tv'||o.soon&&o.ns!==undefined&&Date.now()-(o.upd||0)<(o.ended?30:1)*864e5)continue;
+    const was=state(o);
+    try{await loadShow(o.id)}catch(e){if(e.auth)return;continue}
+    if(was==='seen'&&state(lib[kOf(o)])==='progress')news++;
+    if(++done%10===0&&view==='next'&&!dlg.open)nextView();
+  }
+  if(news){toast(news>1?`Nouveaux épisodes pour ${news} séries`:'Nouveaux épisodes pour une série')}
+  if(done)relist();
+  checkArrivals();
+}
+
+/* ---------- fiche ---------- */
+async function openItem(k,show=''){
+  const [t,id]=k.split(':'),my=open={k,show};
+  dlg.innerHTML='<div class="dt"><button class="btn close" data-act="close">Fermer</button><p class="soft">Chargement de la fiche…</p></div>';
+  if(!dlg.open)dlg.showModal();
+  try{
+    const x=t==='tv'?await loadShow(id,true):{d:await api('/movie/'+id,RICH)};
+    if(open!==my)return;
+    norm(x.d,t);Object.assign(my,x);if(lib[k]&&x.d.runtime){lib[k].dur=x.d.runtime;persist()}sheet();
+    const c=x.d.belongs_to_collection;if(c){try{const s=await api('/collection/'+c.id);if(open!==my)return;my.saga={name:s.name,parts:(s.parts||[]).map(p=>norm({...p,runtime:0},'movie')).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1)};norm(x.d,t);if(my.saga.parts.length>1)sheet()}catch{}}
+  }catch(e){if(open===my)dlg.innerHTML=`<div class="dt"><button class="btn close" data-act="close">Fermer</button><h1>Fiche indisponible</h1><p>${esc(e.message)}</p><button class="btn main" data-act="open" data-k="${k}">Réessayer</button></div>`}
+}
+const num=x=>x.toFixed(1).replace('.',',');
+function showTools(det,p,l){
+  const {seasons,k,info}=open,eps=seasons.filter(s=>s.season_number>0).flatMap(s=>(s.episodes||[]).filter(e=>(info.aired[s.season_number]||[]).includes(e.episode_number)).map(e=>({...e,s:s.season_number,on:has(l||{},s.season_number,e.episode_number)})));
+  let h='';const seen=eps.filter(e=>e.on);
+  if(seen.length&&p.next){
+    const last=seen.slice(-4);
+    h+=det('recap','J’en étais où ?',`<p class="soft">Résumé des derniers épisodes que tu as vus, et rien de la suite.</p>${last.map(e=>`<p><strong>S${e.s} É${e.episode_number}. ${esc(e.name)}</strong><br>${esc(e.overview||'Pas de résumé en français pour cet épisode.')}</p>`).join('')}`);
+  }
+  const rated=eps.filter(e=>e.vote_count>=3&&e.vote_average>0),avg=x=>x.reduce((a,e)=>a+e.vote_average,0)/x.length,a=rated.filter(e=>e.on),b=rated.filter(e=>!e.on);
+  if(rated.length>=6&&p.next){
+    const by=seasons.map(s=>({n:s.season_number,l:rated.filter(e=>e.s===s.season_number)})).filter(x=>x.n>0&&x.l.length>=3).map(x=>({n:x.n,v:avg(x.l)}));let v;
+    if(a.length>=3&&b.length>=3){
+      const g=avg(b)-avg(a),up=by.find(x=>x.n>=p.next[0]&&x.v-avg(a)>=.3),down=by.find(x=>x.n>=p.next[0]&&x.v-avg(a)<=-.4);
+      v=g>=.25?`Continue : la suite est mieux notée que ce que tu as vu${up?`, surtout la saison ${up.n}`:''}.`:g<=-.35?`La suite est moins bien notée${down?`, à partir de la saison ${down.n}`:''}. Si tu n’accroches déjà plus, tu peux t’arrêter là.`:'La qualité reste stable : si tu aimes jusqu’ici, continue.';
+    }else if(by.length>1){const m=by.reduce((x,y)=>y.v>x.v?y:x),f=by[0];v=m.n!==f.n&&m.v-f.v>=.3?`Laisse-lui sa chance : la série s’améliore, avec un sommet en saison ${m.n}.`:by[by.length-1].v-f.v<=-.4?'Le début est mieux noté que la fin.':'La série garde un niveau régulier du début à la fin.'}
+    else v=`Les épisodes notés ont une moyenne de ${num(avg(rated))} sur 10.`;
+    h+=det('worth','Je continue ou j’arrête ?',`<p><strong>${v}</strong></p>${by.length?`<table>${by.map(x=>`<tr><td>Saison ${x.n}</td><td>${num(x.v)} / 10</td></tr>`).join('')}</table>`:''}<p class="soft">D’après les notes des épisodes sur TMDB, sans rien dévoiler de l’histoire.</p>`);
+  }
+  const g=prefs.goals?.[k];
+  if(p.next||g){
+    const nextS=(info.soon||[]).find(x=>x[2]===1&&x[0]>today()),def=nextS?nextS[0]:new Date(Date.now()+30*864e5).toISOString().slice(0,10);
+    h+=det('goal','Objectif de rattrapage',g?goalText(k,{...(l||{}),...info})+'<button class="btn" data-act="goaldel" data-k="'+k+'">Supprimer l’objectif</button>':`<p>Il te reste ${p.total-p.done} épisode${p.total-p.done>1?'s':''}.${nextS?` La saison ${nextS[1]} arrive le ${frDate(nextS[0])}.`:''} Pour quand veux-tu avoir fini ?</p><form class="inline" id="goalform"><input type="date" name="d" aria-label="Date de l’objectif" min="${new Date(Date.now()+864e5).toISOString().slice(0,10)}" value="${def}" required><button class="btn main">Fixer cet objectif</button></form>`);
+  }
+  return h;
+}
+function goalText(k,o){
+  const g=prefs.goals[k],p=prog(o),rem=p.total-p.done,t0=dayN(Date.now()),end=dayN(+new Date(g.d+'T12:00')),left=end-t0;
+  if(!rem)return '<p><strong>Objectif atteint, tu es à jour.</strong></p>';
+  if(left<=0)return `<p><strong>La date est passée.</strong> Il reste ${rem} épisode${rem>1?'s':''}.</p>`;
+  const wk=Math.ceil(rem/(left/7)),day=Math.round(rem*(o.dur||0)/left),should=Math.round(g.n*Math.min(1,(t0-g.c)/Math.max(1,end-g.c))),late=should-(g.n-rem);
+  return `<p><strong>${left<=7?`${rem} épisode${rem>1?'s':''} en ${left} jour${left>1?'s':''}`:`${wk} épisode${wk>1?'s':''} par semaine`}</strong> pour finir avant le ${frDate(g.d)}${day?`, soit environ ${day} min par jour`:''}.<br><span class="soft">${late>1?`Tu as ${late} épisodes de retard sur le rythme prévu.`:late<-1?`Tu as ${-late} épisodes d’avance.`:'Tu es dans le rythme.'}</span></p>`;
+}
+/* Où ai-je déjà vu cette tête ? */
+function castBox(cast,k){
+  if(!cast.length)return '';const w=open.who;
+  return `<h2>Où ai-je déjà vu cette tête ?</h2><p class="soft">Touche une personne pour voir dans quels titres tu l’as déjà croisée.</p><div class="people">${cast.map(c=>`<button class="btn ${w?.id===c.id?'on':''}" data-act="who" data-id="${+c.id}" aria-expanded="${w?.id===c.id}">${c.profile_path?`<img loading="lazy" alt="" src="${IMG}w92${esc(c.profile_path)}">`:'<span class="noface"></span>'}<span>${esc(c.name)}${c.character?`<br><span class="soft">${esc(c.character)}</span>`:''}</span></button>`).join('')}</div>${w?`<div class="known" role="status">${w.msg?`<p>${esc(w.msg)}</p>`:`<p><strong>${w.l.length?`Tu as déjà vu ${esc(w.name)} dans :`:`C’est la première fois que tu croises ${esc(w.name)}.`}</strong></p>${w.l.map(x=>`<div class="saga"><button data-act="open" data-k="${x.k}">${esc(x.title)}${x.year?` <span class="soft">${x.year}</span>`:''}${x.role?`<br><span class="soft">${esc(x.role)}</span>`:''}</button></div>`).join('')}`}</div>`:''}`;
+}
+async function whoIs(id){
+  const my=open;if(!my)return;if(my.who?.id===id){my.who=null;return sheet()}
+  const c=(my.d?.credits?.cast||[]).find(x=>x.id===id);if(!c)return;
+  const w=my.who={id,name:c.name,msg:'Recherche…',l:[]};sheet();
+  try{
+    const m='pc:'+id;if(!memo.has(m))memo.set(m,(await api(`/person/${id}/combined_credits`)).cast||[]);
+    const by=new Map();
+    for(const x of memo.get(m)){const k=x.media_type+':'+x.id,o=lib[k];if(!o||k===my.k||!['seen','progress'].includes(state(o)))continue;if(!items.has(k))items.set(k,o);const y=by.get(k)||{k,title:o.title,year:(o.date||'').slice(0,4),at:o.at||0,roles:new Set()};if(x.character)y.roles.add(x.character);by.set(k,y)}
+    w.l=[...by.values()].map(y=>({...y,role:[...y.roles].slice(0,2).join(', ')})).sort((a,b)=>b.at-a.at);w.msg='';
+  }catch(e){w.msg=e.message}
+  if(open===my&&my.who===w)sheet();
+}
+function journalBox(det,k){
+  const j=prefs.journal?.[k]||{};
+  return det('journal','Ce que ça m’a fait',`<div class="row">${Object.entries(EMO).map(([i,n])=>`<button class="btn ${j.e?.includes(i)?'on':''}" data-act="emo" data-v="${i}" aria-pressed="${!!j.e?.includes(i)}">${n}</button>`).join('')}</div><textarea data-note maxlength="240" aria-label="Petite note pour plus tard" placeholder="Une petite note pour t’en souvenir plus tard">${esc(j.n||'')}</textarea>`,(j.e||[]).map(i=>EMO[i]).filter(Boolean).join(', '));
+}
+function sheet(){
+  const {k,d,seasons,info}=open,o=items.get(k),l=lib[k],st=state(l),tv=o.t==='tv';
+  const shown=new Set([...dlg.querySelectorAll('details[data-s][open]')].map(x=>x.dataset.s)),scroll=dlg.scrollTop;
+  const prov=(d['watch/providers']?.results?.FR?.flatrate||[]).map(p=>p.provider_name);
+  const facts=[o.date.slice(0,4),(d.genres||[]).map(g=>g.name).join(', '),d.runtime?d.runtime+' min':'',o.vote?o.vote.toFixed(1).replace('.',',')+' / 10':''].filter(Boolean).join('  |  ');
+  const p=tv?prog({...(l||{}),aired:info.aired}):null;
+  const rate=['seen','progress'].includes(st)?`<div class="row">${[['love','J’ai adoré'],['ok','C’était bien'],['no','Pas aimé']].map(([v,n])=>`<button class="btn ${l.rate===v?'on':''}" data-act="rate" data-v="${v}" aria-pressed="${l.rate===v}">${n}</button>`).join('')}</div>`:'';
+  const now=today(),openL=new Set([...dlg.querySelectorAll('details[data-l][open]')].map(x=>x.dataset.l)),det=(id,t,x,b='')=>`<details data-l="${id}"${openL.has(id)||open.show===id?' open':''}><summary>${t}<span>${b}</span></summary><div class="inside">${x}</div></details>`;
+  const vids=(d.videos?.results||[]).filter(v=>v.site==='YouTube'&&/^[\w-]+$/.test(v.key)&&['Trailer','Teaser'].includes(v.type)).sort((a,b)=>(b.iso_639_1==='fr')-(a.iso_639_1==='fr')||(b.type==='Trailer')-(a.type==='Trailer'));
+  const cast=(d.credits?.cast||[]).slice(0,10),by=tv?(d.created_by||[]).map(c=>c.name):(d.credits?.crew||[]).filter(c=>c.job==='Director').map(c=>c.name);
+  const lists=Object.entries(prefs.lists||{}),inLists=lists.filter(([,x])=>x.i[k]).map(([,x])=>x.n);
+  const saga=open.saga?.parts.length>1?`<h2>${esc(open.saga.name)}</h2><p class="soft">Déjà vus : ${open.saga.parts.filter(x=>lib[kOf(x)]?.seen).length} sur ${open.saga.parts.length}</p>${open.saga.parts.map(x=>{const y=kOf(x),on=lib[y]?.seen,out=x.date&&x.date<=now;return `<div class="saga"><button data-act="open" data-k="${y}">${esc(x.title)} <span class="soft">${x.date?x.date.slice(0,4):'date inconnue'}</span></button>${out||on?`<button class="btn ${on?'on':''}" data-act="seen" data-k="${y}">${on?'✓ Vu':'J’ai vu'}</button>`:'<span class="soft">Pas encore sorti</span>'}</div>`}).join('')}`:'';
+  dlg.innerHTML=`<div class="dt"><button class="btn close" data-act="close">Fermer</button><div class="top"><div class="poster">${o.poster?`<img alt="" src="${IMG}w342${esc(o.poster)}">`:`<span class="none">${esc(o.title)}</span>`}</div><div>
+  <h1>${esc(o.title)}</h1><p class="soft">${esc(facts)}</p><p>${esc(d.overview||'Pas de résumé en français.')}</p>
+  ${prov.length?`<p>En streaming : ${esc(prov.join(', '))}</p>`:''}
+  ${by.length?`<p>${tv?'Création':'Réalisation'} : ${esc(by.join(', '))}</p>`:''}${castBox(cast,k)}
+  ${vids[0]?`<p><a href="https://www.youtube.com/watch?v=${vids[0].key}" target="_blank" rel="noopener">Voir la bande-annonce</a></p>`:''}
+  ${inPlex(k)?`<p><a href="${esc(pxUrl(k))}" target="_blank" rel="noopener">Ouvrir dans Plex</a></p>`:''}
+  <div class="row">${tv?`<button class="btn ${p.total&&!p.next?'on':''}" data-act="all">${p.total&&!p.next?'✓ Tout vu':'J’ai tout vu'}</button>`:`<button class="btn ${st==='seen'?'on':''}" data-act="seen" data-k="${k}">${st==='seen'?'✓ Vu':'J’ai vu'}</button>`}
+  ${st==='seen'||st==='progress'?'':`<button class="btn ${st==='want'?'on':''}" data-act="want">${st==='want'?'✓ À voir':'Ajouter à voir'}</button>`}</div>${rate}
+  ${tv?`<div class="prog"><i style="width:${p.total?p.done/p.total*100:0}%"></i></div><p class="soft">${p.done} sur ${p.total} épisodes diffusés${info.nextDate?'. Prochain épisode : '+frDate(info.nextDate):''}</p>`:''}</div></div>
+  ${tv?showTools(det,p,l):''}${['seen','progress'].includes(st)?journalBox(det,k):''}<details data-l="lists"${openL.has('lists')?' open':''}><summary>Mes listes personnalisées<span>${esc(inLists.join(', '))}</span></summary><div class="checks">${lists.map(([i,x])=>`<label><input type="checkbox" data-list="${esc(i)}"${x.i[k]?' checked':''}>${esc(x.n)}</label>`).join('')}</div><form class="inline" id="listform"><input name="n" maxlength="40" aria-label="Nom de la nouvelle liste" placeholder="Nouvelle liste, par exemple Films de Noël" required><button class="btn">Créer et ajouter</button></form></details>${saga}
+  ${tv?'<h2>Épisodes</h2>'+seasons.map(s=>{const n=s.season_number,a=info.aired[n]||[],c=a.filter(e=>has(l||{},n,e)).length;
+    return `<details data-s="${n}"${shown.has(String(n))||(!shown.size&&p.next&&p.next[0]===n)?' open':''}><summary>${esc(n===0?'Épisodes spéciaux':s.name||'Saison '+n)}<span>${c} / ${a.length}</span></summary>
+    ${a.length?`<button class="btn" data-act="season" data-s="${n}">${c===a.length?'Décocher la saison':'Cocher toute la saison'}</button>`:''}
+    ${(s.episodes||[]).map(e=>{const ok=e.air_date&&e.air_date<=now,on=has(l||{},n,e.episode_number);return `<div class="ep ${ok?'':'off'}"><label><input type="checkbox" data-ep="${e.episode_number}" data-s="${n}"${on?' checked':''}${ok||on?'':' disabled'}><span>${e.episode_number}. ${esc(e.name)}<small>${ok?'':'Pas encore diffusé, '}${frDate(e.air_date)}</small></span></label>${ok&&!on&&n>0?`<button class="btn" data-act="upto" data-s="${n}" data-e="${e.episode_number}" title="Cocher cet épisode et tous les précédents">Vu jusqu’ici</button>`:''}</div>`}).join('')}</details>`}).join(''):''}</div>`;
+  dlg.scrollTop=scroll;
+  if(open.show){dlg.querySelector(`details[data-l="${open.show}"]`)?.scrollIntoView({block:'center'});open.show=''}
+}
+function setEps(k,list,on){
+  const o=entry(k);if(open?.info&&open.k===k)Object.assign(o,open.info);
+  o.eps||={};
+  for(const [s,e] of list){if(on)(o.eps[s]||={})[e]=dayN(Date.now());else if(o.eps[s]){delete o.eps[s][e];if(!Object.keys(o.eps[s]).length)delete o.eps[s]}}
+  if(on){o.at=Date.now();o.want=false}
+  tidy(k);
+}
+function redrawCard(k){
+  if(['mine','next','week'].includes(view))return render();
+  const c=main.querySelector(`[data-card="${k}"]`);if(!c)return;
+  const why=['foryou','tonight'].includes(view)?c.querySelector('.meta').textContent:'';
+  c.outerHTML=card(items.get(k),why);
+}
+
+/* ---------- Plex (lecture seule) ---------- */
+const PX='https://plex.tv/api/v2', local=location.protocol==='http:'&&location.hostname==='localhost';
+let px=read('mfs.plex',{}), plexLib=read('mfs.plexlib',{}), pxBusy='', pxLink=0, onlyPlex=false;
+function savePx(){try{store.setItem('mfs.plex',JSON.stringify(px));store.setItem('mfs.plexlib',JSON.stringify(plexLib))}catch{toast('Enregistrement impossible : le stockage du navigateur est plein ou bloqué.')}}
+const pxHead=t=>({Accept:'application/json','X-Plex-Client-Identifier':px.cid,'X-Plex-Product':'Mes films et séries'.normalize('NFD').replace(/[^ -~]/g,''),...(t?{'X-Plex-Token':t}:{})});
+async function pxGet(url,token,ms=60000){
+  const r=await fetch(url,{headers:pxHead(token),signal:AbortSignal.timeout(ms)});
+  if(!r.ok)throw Object.assign(new Error('Plex a répondu avec une erreur '+r.status+'.'),{status:r.status});
+  return r.json();
+}
+const inPlex=k=>plexLib[k], pxUrl=k=>{const [m,rk]=plexLib[k];return `https://app.plex.tv/desktop/#!/server/${encodeURIComponent(m)}/details?key=${encodeURIComponent('/library/metadata/'+rk)}`};
+function plexView(){
+  run++;
+  let h=back+'<h1>Plex</h1>';
+  if(!px.token)h+=`<p>Connecte ton compte Plex pour cocher automatiquement ${local?'ce que tu y as déjà vu, et repérer les titres disponibles sur ton serveur':'ce que tu regardes. Le site lit ton historique directement chez Plex, même quand ton Mac est éteint'}.</p>
+    <p class="soft">Tu te connectes sur le site de Plex : ton mot de passe ne passe jamais par ici. L’accès reste dans ce navigateur, et le site ne modifie rien dans Plex.</p>
+    <button class="btn main" data-act="pxlogin"${pxLink?' disabled':''}>${pxLink?'En attente de ta connexion sur Plex…':'Connecter mon Plex'}</button>${pxLink?' <button class="btn" data-act="pxcancel">Annuler</button>':''}`;
+  else h+=`<p>${esc(pxBusy||px.report||'Compte connecté.')}</p>${(px.notes||[]).map(n=>`<p class="soft">${esc(n)}</p>`).join('')}
+    ${px.last?`<p class="soft">Dernière synchronisation : ${new Date(px.last).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})}. Elle se relance toute seule quand le site est ouvert.</p>`:''}
+    <div class="row"><button class="btn main" data-act="pxsync"${pxBusy?' disabled':''}>Synchroniser maintenant</button><button class="btn" data-act="pxfull"${pxBusy?' disabled':''}>Tout réimporter</button><button class="btn" data-act="pxout"${pxBusy?' disabled':''}>Déconnecter Plex</button></div>
+    <p class="soft">« Tout réimporter » coche à nouveau tout ce qui est vu dans Plex, même ce que tu avais décoché ici.</p>${local?'':'<p class="soft">Plex garde cet historique en ligne seulement depuis l’activation de la synchronisation dans ton compte. Pour récupérer aussi l’ancien, ouvre une fois le site avec le lanceur sur ton Mac, synchronise Plex, puis JSONBin.</p>'}`;
+  main.innerHTML=h;
+}
+function pxSay(t){pxBusy=t;if(view==='plex'&&key)plexView()}
+async function pxLogin(){
+  const w=window.open('about:blank','_blank');
+  if(!w)return toast('Le navigateur a bloqué la fenêtre de Plex. Autorise les fenêtres pour ce site.');
+  const my=pxLink=Date.now();px.cid||=crypto.randomUUID();savePx();plexView();
+  try{
+    const r=await fetch(PX+'/pins?strong=true',{method:'POST',headers:pxHead()});if(!r.ok)throw 0;
+    const pin=await r.json();w.opener=null;
+    w.location='https://app.plex.tv/auth#?'+new URLSearchParams({clientID:px.cid,code:pin.code,'context[device][product]':'Mes films et series'});
+    for(let i=0;i<300&&pxLink===my;i++){
+      await new Promise(x=>setTimeout(x,2000));
+      let p;try{p=await pxGet(PX+'/pins/'+pin.id,'',15000)}catch(e){if(e.status===404)break;continue}
+      if(pxLink!==my)return;
+      if(p.authToken){pxLink=0;px.token=p.authToken;savePx();if(view==='plex')plexView();return pxSync()}
+    }
+    if(pxLink===my)toast('La connexion à Plex a expiré. Réessaie.');
+  }catch{w.close();toast('Impossible de joindre Plex. Réessaie dans un instant.')}
+  if(pxLink===my){pxLink=0;if(view==='plex')plexView()}
+}
+/* Essaie l'adresse locale, puis à distance, puis le relais Plex */
+async function pxReach(s){
+  const c=s.connections||[],near=c.filter(x=>x.local&&!x.relay);
+  for(const uris of [near.map(x=>x.uri),near.map(x=>`http://${x.address}:${x.port}`),c.filter(x=>!x.local&&!x.relay).map(x=>x.uri),c.filter(x=>x.relay).map(x=>x.uri)]){
+    if(!uris.length)continue;
+    try{return await Promise.any(uris.map(async u=>{const r=await fetch(u+'/identity',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(6000)}),j=await r.json();
+      if(j.MediaContainer?.machineIdentifier!==s.clientIdentifier)throw 0;return u}))}catch{}
+  }
+  return null;
+}
+async function pxAll(base,token,section,type){
+  const out=[];
+  for(let n=0;;){
+    const m=(await pxGet(`${base}/library/sections/${encodeURIComponent(section)}/all?type=${type}&includeGuids=1&X-Plex-Container-Start=${n}&X-Plex-Container-Size=500`,token)).MediaContainer||{},l=m.Metadata||[];
+    out.push(...l);n+=l.length;if(!l.length||n>=(m.totalSize??m.size??0))return out;
+  }
+}
+function pxIds(x){
+  const o={};for(const g of [x.guid,...(x.Guid||[]).map(g=>g.id)]){const m=/(tmdb|themoviedb|imdb|tvdb|thetvdb):\/\/(tt\d+|\d+)/.exec(g||'');if(m)o[m[1].replace('themoviedb','tmdb').replace('thetvdb','tvdb')]=m[2]}
+  return o;
+}
+async function pxTmdb(x,t){
+  const i=pxIds(x);if(i.tmdb)return i.tmdb;
+  for(const s of ['imdb','tvdb'])if(i[s]){const r=await api('/find/'+i[s],{external_source:s+'_id'}),h=(t==='tv'?r.tv_results:r.movie_results)?.[0];if(h)return h.id}
+  return null;
+}
+const each=(...a)=>pool(...a);
+async function pool(list,fn,n=5){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<list.length)await fn(list[i++])}))}
+async function pxSync(full=false){
+  if(!local)return pxCloud(full);
+  if(!px.token||!key||pxBusy)return;
+  const token=px.token,gone=()=>px.token!==token;
+  let films=0,eps=0,ok=0,lost=[],fails=0,oddEps=0;const down=[],found={},reached=new Set();
+  pxSay('Recherche de tes serveurs Plex…');
+  try{
+    const servers=(await pxGet(PX+'/resources?includeHttps=1&includeRelay=1',token)).filter(s=>(s.provides||'').split(',').includes('server'));
+    for(const s of servers){
+      try{
+        const base=await pxReach(s);if(!base){down.push(s.name);continue}
+        const tk=s.accessToken||token,id=s.clientIdentifier,since=full?-1:(px.since?.[id]??-1);let top=Math.max(since,0),bad=0;
+        const fresh=x=>{if(!(x.viewCount>0))return false;const at=x.lastViewedAt||0;top=Math.max(top,at);return since<0||at>since};
+        pxSay(`Lecture de ${s.name}…`);
+        const secs=(await pxGet(base+'/library/sections',tk)).MediaContainer?.Directory||[],jobs=[],fnd={};
+        for(const sec of secs){
+          if(sec.type==='movie')for(const x of await pxAll(base,tk,sec.key,1)){const i=pxIds(x);if(i.tmdb)fnd['movie:'+i.tmdb]=[id,x.ratingKey];if(fresh(x))jobs.push({t:'movie',x,at:x.lastViewedAt})}
+          if(sec.type==='show'){
+            const shows=new Map();for(const x of await pxAll(base,tk,sec.key,2)){shows.set(String(x.ratingKey),x);const i=pxIds(x);if(i.tmdb)fnd['tv:'+i.tmdb]=[id,x.ratingKey]}
+            const by=new Map();for(const e of await pxAll(base,tk,sec.key,4))if(fresh(e)&&shows.has(String(e.grandparentRatingKey))){const r=String(e.grandparentRatingKey);if(!by.has(r))by.set(r,[]);by.get(r).push(e)}
+            for(const [r,l] of by)jobs.push({t:'tv',x:shows.get(r),eps:l,at:Math.max(...l.map(e=>e.lastViewedAt||0))});
+          }
+        }
+        let n=0;
+        await pool(jobs,async j=>{
+          if(gone())return;
+          try{
+            const tid=await pxTmdb(j.x,j.t);if(!tid){lost.push(j.x.title);return}
+            const k=j.t+':'+tid;fnd[k]=[id,j.x.ratingKey];
+            if(j.t==='movie'){
+              if(!lib[k]?.seen){if(!items.has(k))norm(await api('/movie/'+tid),'movie');if(gone())return;const o=entry(k);o.seen=true;o.want=false;o.at=(j.at||0)*1000||Date.now();films++}
+            }else{
+              const {d,info}=await loadShow(tid);if(gone())return;norm(d,'tv');
+              const hit=j.eps.filter(e=>(info.aired[e.parentIndex]||[]).includes(e.index));oddEps+=j.eps.length-hit.length;
+              const add=hit.filter(e=>!has(lib[k]||{},e.parentIndex,e.index));
+              if(add.length){const o=entry(k);Object.assign(o,info);o.eps||={};for(const e of add)(o.eps[e.parentIndex]||={})[e.index]=dayN(e.lastViewedAt*1000);o.want=false;o.at=Math.max(o.at||0,(j.at||0)*1000);eps+=add.length}
+            }
+          }catch(e){if(e.auth)throw e;if(/erreur 404/.test(e.message))lost.push(j.x.title);else{bad++;fails++}}
+          if(++n%10===0){save();pxSay(`${s.name} : ${n} titres vus sur ${jobs.length}…`)}
+        });
+        if(gone())return;
+        save();Object.assign(found,fnd);reached.add(id);ok++;
+        if(!bad)(px.since||={})[id]=top;
+      }catch(e){if(e.auth)throw e;down.push(s.name)}
+    }
+    if(gone())return;
+    for(const [k,v] of Object.entries(plexLib))if(!found[k]&&!reached.has(v[0])&&servers.some(s=>s.clientIdentifier===v[0]))found[k]=v;
+    plexLib=found;
+    const pl=(n,a,b)=>n+' '+(n>1?b:a);
+    if(ok)px.last=Date.now();
+    px.report=!servers.length?'Aucun serveur Plex n’est lié à ce compte.':!ok?'Aucun serveur n’a pu être lu.':films+eps?`Ajouté : ${pl(films,'film','films')} et ${pl(eps,'épisode','épisodes')}.`:'Tout est à jour, rien de nouveau à cocher.';
+    px.notes=[];
+    if(down.length)px.notes.push(`Non lu : ${down.join(', ')}. Vérifie que le serveur est allumé, et que le navigateur a le droit d’accéder au réseau local.`);
+    if(lost.length)px.notes.push(`Non reconnus dans le catalogue, à cocher à la main : ${lost.slice(0,15).join(', ')}${lost.length>15?` et ${lost.length-15} autres`:''}.`);
+    if(oddEps)px.notes.push(`${pl(oddEps,'épisode vu n’a','épisodes vus n’ont')} pas d’équivalent dans le catalogue (numérotation différente).`);
+    if(fails)px.notes.push(`${pl(fails,'titre n’a','titres n’ont')} pas pu être chargé, nouvel essai à la prochaine synchronisation.`);
+    savePx();clSoon();if(films+eps)toast('Plex : '+px.report);
+  }catch(e){
+    if(gone())return;
+    if(e.status===401){px={cid:px.cid};savePx();toast('Ton accès Plex a expiré. Reconnecte-toi depuis Réglages, puis Plex.')}
+    else{px.report=e.auth?e.message:'Impossible de joindre Plex. Vérifie ta connexion Internet.';px.notes=[];savePx()}
+  }finally{
+    pxSay('');relist();
+  }
+}
+/* Site en ligne : le serveur Plex refuse les autres sites, on lit donc l’historique du compte chez Plex.
+   Service utilisé par l’application web de Plex, non documenté : il peut changer. */
+const HQ=`query GetWatchHistoryHub($uuid: ID = "", $first: PaginationInt!, $after: String) { user(id: $uuid) { watchHistory(first: $first, after: $after) { nodes { id date metadataItem { id key type title year index parent { key index title } grandparent { key title } } } pageInfo { hasNextPage endCursor } } } }`;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function pxHist(token,uuid,after){
+  for(let n=0;;n++){
+    let r;try{r=await fetch('https://community.plex.tv/api',{method:'POST',headers:{...pxHead(token),'Content-Type':'application/json'},body:JSON.stringify({operationName:'GetWatchHistoryHub',query:HQ,variables:{uuid,first:100,...(after?{after}:{})}}),signal:AbortSignal.timeout(30000)})}
+    catch{throw new Error('L’historique Plex est injoignable. Vérifie ta connexion Internet.')}
+    const j=await r.json().catch(()=>null),er=j?.errors||[],slow=r.status===429||er.some(e=>e?.extensions?.code==='RATE_LIMITED'||/rate limit/i.test(e?.message||''));
+    if(slow&&n<5){pxSay('Plex demande de patienter un peu…');await wait(12000);continue}
+    if(slow)throw new Error('Plex limite les demandes pour le moment. Réessaie dans quelques minutes.');
+    if(r.status===401)throw Object.assign(new Error(''),{status:401});
+    const h=j?.data?.user?.watchHistory;
+    if(!r.ok||!h)throw new Error('Plex n’a pas fourni l’historique'+(er[0]?.message?' : '+String(er[0].message).slice(0,120):' (erreur '+r.status+')')+'.');
+    return h;
+  }
+}
+const pxKey=x=>/([a-f0-9]{24})/.exec(x?.key||'')?.[1]||(/^[a-f0-9]{24}$/.test(x?.id||'')?x.id:'');
+/* Identifiants Plex → fiches complètes (avec les identifiants TMDB, IMDb, TVDB) */
+async function pxMeta(token,ids){
+  const out={},get=async l=>{for(const m of (await pxGet('https://metadata.provider.plex.tv/library/metadata/'+l.join(',')+'?includeGuids=1',token,30000)).MediaContainer?.Metadata||[]){const id=pxKey(m)||m.ratingKey;if(id)out[id]=m}};
+  for(let i=0;i<ids.length;i+=20){const l=ids.slice(i,i+20);try{await get(l)}catch(e){if(e.status===401)throw e}
+    for(const id of l)if(!out[id])try{await get([id])}catch(e){if(e.status===401)throw e}}
+  return out;
+}
+async function pxCloud(full=false){
+  if(!px.token||!key||pxBusy)return;
+  const token=px.token,gone=()=>px.token!==token;let films=0,eps=0,fails=0;const lost=new Set();
+  pxSay('Lecture de ton historique Plex…');
+  try{
+    const uuid=(await pxGet(PX+'/user',token,20000)).uuid;
+    let consent;try{consent=(await pxGet(PX+'/user/view_state_sync',token,20000)).consent}catch(e){if(e.status===401)throw e}
+    const c=full?{}:px.cloud||{},from=c.last?new Date(c.last)-3*864e5:0,old=new Set(c.ids||[]),nodes=[];
+    for(let after='',p=0;p<200;p++){
+      const h=await pxHist(token,uuid,after),l=h.nodes||[];if(gone())return;nodes.push(...l);
+      if(!l.length||!h.pageInfo?.hasNextPage||!h.pageInfo.endCursor||(from&&new Date(l[l.length-1].date)<from))break;
+      after=h.pageInfo.endCursor;pxSay(`Lecture de ton historique Plex : ${nodes.length} visionnages…`);await wait(400);
+    }
+    const fresh=nodes.filter(n=>n.metadataItem&&!old.has(n.id)&&(!from||new Date(n.date)>=from)),jobs=new Map();
+    for(const n of fresh){
+      const m=n.metadataItem,t=String(m.type||'').toUpperCase(),at=+new Date(n.date)||0;
+      const show={EPISODE:m.grandparent,SEASON:m.parent,SHOW:m}[t],o=t==='MOVIE'?m:show;if(!o)continue;
+      const id=pxKey(o),k=id||t+o.title;
+      if(!jobs.has(k))jobs.set(k,{id,t:t==='MOVIE'?'movie':'tv',title:o.title||m.title||'',year:o.year,at:0,seen:[]});
+      const j=jobs.get(k);j.at=Math.max(j.at,at);
+      if(t==='EPISODE')j.seen.push({s:m.parent?.index,e:m.index,at});else if(t==='SEASON')j.seen.push({s:m.index,at});else if(t==='SHOW')j.seen.push({at});
+    }
+    const list=[...jobs.values()];pxSay('Reconnaissance des titres…');
+    const meta=await pxMeta(token,list.map(j=>j.id).filter(Boolean));let n=0;if(gone())return;
+    await pool(list,async j=>{
+      if(gone())return;
+      try{
+        let id=meta[j.id]?await pxTmdb(meta[j.id],j.t):null;
+        if(!id){const w=nrm(j.title),r=(await api('/search/'+j.t,{query:j.title,[j.t==='movie'?'primary_release_year':'first_air_date_year']:j.year||''})).results||[],x=r.filter(x=>[x.title,x.name,x.original_title,x.original_name].some(v=>nrm(v)===w));if(x.length===1||(x.length&&j.year))id=x[0].id}
+        if(!id){lost.add(j.title);return}
+        const k=j.t+':'+id;
+        if(j.t==='movie'){
+          if(!lib[k]?.seen){if(!items.has(k))norm(await api('/movie/'+id),'movie');if(gone())return;const o=entry(k);o.seen=true;o.want=false;o.at=j.at||Date.now();films++}
+        }else{
+          const {d,seasons,info}=await loadShow(id);if(gone())return;norm(d,'tv');const add=new Map();
+          for(const v of j.seen)for(const s of seasons){
+            if(v.s==null?s.season_number<1:s.season_number!==v.s)continue;
+            for(const e of s.episodes||[])if((info.aired[s.season_number]||[]).includes(e.episode_number)&&(v.e==null?+new Date(e.air_date)<=v.at:e.episode_number===v.e)&&!has(lib[k]||{},s.season_number,e.episode_number))add.set(s.season_number+'-'+e.episode_number,[s.season_number,e.episode_number,v.at]);
+          }
+          if(add.size){const o=entry(k);Object.assign(o,info);o.eps||={};for(const [s,e,at] of add.values())(o.eps[s]||={})[e]=dayN(at);o.want=false;o.at=Math.max(o.at||0,j.at);eps+=add.size}
+        }
+      }catch(e){if(e.auth)throw e;/erreur 404/.test(e.message)?lost.add(j.title):fails++}
+      if(++n%10===0){save();pxSay(`${n} titres sur ${list.length}…`)}
+    });
+    if(gone())return;save();
+    if(!fails){const last=nodes.reduce((a,x)=>x.date&&(!a||new Date(x.date)>new Date(a))?x.date:a,px.cloud?.last||'');px.cloud={last,ids:nodes.filter(x=>last&&new Date(x.date)>=new Date(last)-4*864e5).map(x=>x.id).slice(0,2000)}}
+    const pl=(n,a,b)=>n+' '+(n>1?b:a);px.last=Date.now();
+    px.report=films+eps?`Ajouté : ${pl(films,'film','films')} et ${pl(eps,'épisode','épisodes')}.`:nodes.length?'Tout est à jour, rien de nouveau à cocher.':'Ton historique Plex en ligne est vide pour l’instant.';px.notes=[];
+    if(consent!==true&&consent!==undefined)px.notes.push('La synchronisation n’est pas activée dans ton compte Plex. Dans Plex, ouvre Réglages, puis Compte, et active « Sync My Watch State and Ratings » (synchronisation de l’état de visionnage et des notes).');
+    if(lost.size)px.notes.push(`Non reconnus dans le catalogue, à cocher à la main : ${[...lost].slice(0,15).join(', ')}${lost.size>15?` et ${lost.size-15} autres`:''}.`);
+    if(fails)px.notes.push(`${pl(fails,'titre n’a','titres n’ont')} pas pu être chargé, nouvel essai à la prochaine synchronisation.`);
+    savePx();if(films+eps)toast('Plex : '+px.report);
+  }catch(e){
+    if(gone())return;
+    if(e.status===401){px={cid:px.cid};savePx();toast('Ton accès Plex a expiré. Reconnecte-toi depuis Réglages, puis Plex.')}
+    else{px.report=e.message||'Impossible de joindre Plex.';px.notes=[];savePx()}
+  }finally{pxSay('');relist()}
+}
+const pxAuto=()=>{if(Date.now()-(px.last||0)>9e5)pxSync()};
+setInterval(pxAuto,3e5);
+
+/* ---------- Netflix (import du fichier d’historique) ---------- */
+let nf={busy:'',films:[],shows:[],lost:[],ready:false,note:''};
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/&/g,' et ').replace(/\([^)]*\)/g,' ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function csv(t){
+  const rows=[];let r=[],c='',q=false;t=t.replace(/^\ufeff/,'');
+  for(let i=0;i<t.length;i++){const x=t[i];
+    if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}
+    else if(x==='"')q=true;else if(x===','){r.push(c);c=''}
+    else if(x==='\n'||x==='\r'){if(c||r.length){r.push(c);rows.push(r)}r=[];c=''}else c+=x}
+  if(c||r.length){r.push(c);rows.push(r)}
+  return rows;
+}
+function nfDates(l){
+  const p=l.map(s=>(s||'').split(/\D+/).filter(Boolean).map(Number)),us=!p.some(x=>x[0]>12&&x[0]<32)&&p.some(x=>x[1]>12);
+  return p.map(x=>{if(x.length<3)return 0;let [a,b,y]=x;if(a>31)[y,b,a]=x;else{if(us)[a,b]=[b,a];if(y<100)y+=2000}return new Date(y,b-1,a,12).getTime()||0});
+}
+const NFS=/^(?:saison|season|partie|part|volume|vol\.?|livre|book|chapitre|chapter|collection|s[ée]rie limit[ée]e|limited series|mini-?s[ée]rie|miniseries)\b\D*(\d+)?/i;
+function nfSplit(title){
+  const p=title.split(/:\s+/).map(s=>s.trim());
+  for(let i=1;i<p.length-1;i++){const m=NFS.exec(p[i]);if(m)return{show:p.slice(0,i).join(': '),season:+(m[1]||1),ep:p.slice(i+1).join(': ')}}
+  return null;
+}
+const epNo=s=>{const m=/^(?:[ée]pisode|chapitre|chapter)\s+(\d+)$/i.exec(s.trim());return m?+m[1]:0};
+function nfMatch(rows,seasons,info,names){
+  const hits=[],miss=[];let strong=0;
+  for(const r of rows){
+    const w=nrm(r.ep),no=epNo(r.ep);let f=null;
+    const all=seasons.filter(s=>s.season_number>0).flatMap(s=>(s.episodes||[]).filter(e=>(info.aired[s.season_number]||[]).includes(e.episode_number)).map(e=>[s.season_number,e.episode_number,e.name]));
+    if(no){f=r.season&&all.find(([s,e])=>s===r.season&&e===no)}
+    else{const same=all.filter(([s,e,n])=>nrm(n)===w||(names&&nrm(names[s+'-'+e])===w));f=same.find(x=>x[0]===r.season)||(same.length===1?same[0]:null);if(f)strong++}
+    f?hits.push([f[0],f[1],r.at]):miss.push(r);
+  }
+  return{hits,miss,strong};
+}
+async function nfShow(name,rows){
+  const res=(await api('/search/tv',{query:name})).results||[],w=nrm(name),exact=x=>nrm(x.name)===w||nrm(x.original_name)===w;
+  const cand=[...res.filter(exact).slice(0,3),...res.filter(x=>!exact(x)).slice(0,2)];let best=null;
+  for(const c of cand){
+    const {d,seasons,info}=await loadShow(c.id);let m=nfMatch(rows,seasons,info);
+    if(m.miss.some(r=>!epNo(r.ep))){ // titres d’épisodes en anglais
+      const names={},ns=Object.keys(info.aired).filter(n=>n>0);
+      for(let i=0;i<ns.length;i+=20){const e=await api('/tv/'+c.id,{language:'en-US',append_to_response:ns.slice(i,i+20).map(n=>'season/'+n).join(',')});for(const n of ns.slice(i,i+20))for(const x of e['season/'+n]?.episodes||[])names[n+'-'+x.episode_number]=x.name}
+      m=nfMatch(rows,seasons,info,names);
+    }
+    if(!m.hits.length||(!exact(c)&&!m.strong))continue;
+    if(!best||m.hits.length>best.hits.length)best={...m,d,info};
+    if(!m.miss.length)break;
+  }
+  return best;
+}
+async function nfFilm(title){
+  const w=nrm(title);return((await api('/search/movie',{query:title,include_adult:false})).results||[]).find(x=>nrm(x.title)===w||nrm(x.original_title)===w);
+}
+function nfSay(t){nf.busy=t;if(view==='netflix'&&key)netflixView()}
+async function nfRead(file){
+  if(nf.busy)return;
+  nf={busy:'Lecture du fichier…',films:[],shows:[],lost:[],ready:false,note:''};netflixView();
+  try{
+    const rows=csv(await file.text()),h=(rows.shift()||[]).map(nrm),ti=h.findIndex(x=>x==='title'||x==='titre'),di=h.indexOf('date');
+    if(ti<0||di<0||h.length>3)throw new Error('Ce fichier n’est pas l’historique attendu. Prends celui de la page « Activité de visionnage », bouton « Tout télécharger ».');
+    const dates=nfDates(rows.map(r=>r[di])),uniq=new Map();
+    rows.forEach((r,i)=>{const t=(r[ti]||'').trim();if(t)uniq.set(t,Math.max(uniq.get(t)||0,dates[i]))});
+    const shows=new Map(),single=[],put=(n,r)=>{const k=nrm(n);if(!shows.has(k))shows.set(k,{n,rows:[]});shows.get(k).rows.push(r)};
+    for(const [title,at] of uniq){const s=nfSplit(title);s?put(s.show,{...s,title,at}):single.push({title,at})}
+    let n=0;const seenF=new Set(),fails=[],guard=(title,fn)=>fn().catch(e=>{if(e.auth)throw e;fails.push(title)});
+    await pool(single,async x=>{
+      await guard(x.title,async()=>{
+        const m=await nfFilm(x.title);
+        if(m){const o=norm(m,'movie'),k=kOf(o);if(!lib[k]?.seen&&!seenF.has(k)){seenF.add(k);nf.films.push({k,at:x.at,on:true})}}
+        else{const p=x.title.split(/:\s+/);p.length>1?put(p[0],{ep:p.slice(1).join(': '),season:0,title:x.title,at:x.at}):nf.lost.push(x.title)}
+      });
+      if(++n%10===0)nfSay(`Films : ${n} titres vérifiés sur ${single.length}…`);
+    });
+    n=0;const byK=new Map();
+    await pool([...shows.values()],async g=>{
+      await guard(g.n,async()=>{
+        const b=await nfShow(g.n,g.rows);if(!b){nf.lost.push(...g.rows.map(r=>r.title));return}
+        nf.lost.push(...b.miss.map(r=>r.title));
+        const k=kOf(norm(b.d,'tv')),add=b.hits.filter(([s,e])=>!has(lib[k]||{},s,e));if(!add.length)return;
+        if(byK.has(k))byK.get(k).eps.push(...add);else{const x={k,info:b.info,eps:add,on:true};byK.set(k,x);nf.shows.push(x)}
+      });
+      nfSay(`Séries : ${++n} vérifiées sur ${shows.size}…`);
+    },3);
+    for(const s of nf.shows)s.eps=[...new Map(s.eps.map(e=>[e[0]+'-'+e[1],e])).values()];
+    const by=(a,b)=>items.get(a.k).title.localeCompare(items.get(b.k).title,'fr');nf.films.sort(by);nf.shows.sort(by);
+    if(fails.length)nf.note=`${fails.length} titre${fails.length>1?'s n’ont':' n’a'} pas pu être vérifié${fails.length>1?'s':''} (catalogue injoignable). Relance l’import un peu plus tard.`;
+    nf.ready=true;
+  }catch(e){nf.note=e.message}
+  nfSay('');
+}
+function nfApply(){
+  let a=0,b=0;
+  for(const x of nf.films)if(x.on){const o=entry(x.k);if(!o.seen){o.seen=true;a++}o.want=false;o.at=Math.max(o.at||0,x.at)||Date.now()}
+  for(const x of nf.shows)if(x.on){const o=entry(x.k);Object.assign(o,x.info);o.eps||={};for(const [s,e,at] of x.eps){if(!has(o,s,e))b++;(o.eps[s]||={})[e]=dayN(at);o.at=Math.max(o.at||0,at)}o.at||=Date.now();o.want=false}
+  save();const lost=nf.lost;nf={busy:'',films:[],shows:[],lost,ready:false,note:`Import terminé : ${a} film${a>1?'s':''} et ${b} épisode${b>1?'s':''} cochés.`};netflixView();scrollTo(0,0);
+}
+function netflixView(){
+  run++;
+  const tot=nf.films.length+nf.shows.length,line=(x,l,i)=>{const o=items.get(x.k),y=(o.date||'').slice(0,4);return `<div class="ep"><label><input type="checkbox" data-nf="${l}" data-i="${i}"${x.on?' checked':''}><span>${esc(o.title)}${y?` (${y})`:''}${x.eps?`<small>${x.eps.length} épisode${x.eps.length>1?'s':''} à cocher</small>`:''}</span></label></div>`};
+  const lost=nf.lost.length?`<details><summary>Non reconnus, à cocher à la main<span>${nf.lost.length}</span></summary>${nf.lost.map(t=>`<div class="soft">${esc(t)}</div>`).join('')}</details>`:'';
+  main.innerHTML=back+'<h1>Netflix</h1>'+(nf.busy?`<p role="status">${esc(nf.busy)}</p>`:nf.ready?`
+    ${nf.note?`<p>${esc(nf.note)}</p>`:''}<p>${tot?'Voici ce que j’ai reconnu et qui n’est pas encore coché. Netflix note aussi ce que tu as seulement commencé : décoche ce que tu n’as pas vraiment vu.':'Rien de nouveau à cocher dans ce fichier.'}</p>
+    <div class="row">${tot?'<button class="btn main" data-act="nfok">Cocher la sélection</button>':''}<button class="btn" data-act="nfno">${tot?'Annuler':'Retour'}</button></div>
+    ${nf.films.length?`<h2>Films (${nf.films.length})</h2>`+nf.films.map((x,i)=>line(x,'films',i)).join(''):''}
+    ${nf.shows.length?`<h2>Séries (${nf.shows.length})</h2>`+nf.shows.map((x,i)=>line(x,'shows',i)).join(''):''}<br>${lost}`:`
+    ${nf.note?`<p><strong>${esc(nf.note)}</strong></p>`:''}<p>Netflix ne permet pas de synchronisation automatique, mais tu peux importer ton historique. Recommence quand tu veux : seuls les titres pas encore cochés te seront proposés.</p>
+    <ol><li>Sur un ordinateur, ouvre <a href="https://www.netflix.com/viewingactivity" target="_blank" rel="noopener">ton activité de visionnage Netflix</a>, avec ton propre profil.</li>
+    <li>Tout en bas de la page, clique sur « Tout télécharger ».</li><li>Choisis ici le fichier téléchargé.</li></ol>
+    <button class="btn main" data-act="nfpick">Choisir le fichier Netflix</button><p class="soft"><br>Le fichier est lu dans ton navigateur. Seuls les titres sont envoyés à TMDB, pour les reconnaître.</p>${lost}`);
+}
+
+/* ---------- Synchronisation JSONBin ----------
+   Offre gratuite : 10 000 requêtes en tout et 100 Ko par bin, d’où la compression et les envois groupés. */
+const JB='https://api.jsonbin.io/v3/b', MY_BIN='6b2fd02927a63f3294db3f9b';
+let cl=read('mfs.cloud',{}), clBusy=false, clAgain=false, clMsg='', clT;
+const saveCl=()=>{try{store.setItem('mfs.cloud',JSON.stringify(cl))}catch{toast('Enregistrement impossible : le stockage du navigateur est plein ou bloqué.')}};
+/* Empreinte stable, sans les infos de diffusion que chaque appareil recharge lui-même */
+const LOCAL=['upd','aired','ended','nextDate','lastDate','soon','dur','ns','ret'];
+const canon=x=>Array.isArray(x)?'['+x.map(v=>canon(v??null)).join()+']':x&&typeof x==='object'?'{'+Object.keys(x).filter(k=>!LOCAL.includes(k)&&x[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canon(x[k])).join()+'}':JSON.stringify(x??null);
+const hash=x=>{const s=canon(x);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(b>>>0).toString(36)+(a>>>0).toString(36)};
+const okKey=k=>/^((h:)?(movie|tv):\d+|p:(prov|lists|plexbin|subs|goals|journal|week))$/.test(k);
+const getL=k=>k.startsWith('p:')?prefs[k.slice(2)]:k.startsWith('h:')?hidden[k.slice(2)]:lib[k];
+const setL=(k,v)=>{const m=k.startsWith('p:')?prefs:k.startsWith('h:')?hidden:lib,i=k.replace(/^[hp]:/,'');if(v==null)delete m[i];else m[i]=v};
+const allL=()=>[...Object.keys(lib),...Object.keys(hidden).map(k=>'h:'+k),...Object.keys(prefs).filter(k=>prefs[k]!=null).map(k=>'p:'+k)].filter(okKey);
+async function zip(o){
+  const b=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);
+}
+const unzip=async z=>JSON.parse(await new Response(new Blob([Uint8Array.from(atob(z),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+const pack=async()=>JSON.stringify({app:'mfs',v:1,z:await zip(Object.fromEntries(allL().map(k=>[k,getL(k)])))});
+async function jb(c,method,path='',body,extra={}){
+  const go=async h=>{let r;try{r=await fetch(JB+path,{method,body,headers:{[h]:c.key,...(body?{'Content-Type':'application/json'}:{}),...extra},signal:AbortSignal.timeout(30000)})}catch{throw new Error('JSONBin est injoignable. Vérifie ta connexion Internet.')}
+    return{r,j:await r.json().catch(()=>null)}};
+  let h=c.head||'X-Master-Key',x=await go(h);
+  if(!c.head&&[401,403,404].includes(x.r.status)){const y=await go('X-Access-Key');if(y.r.ok){x=y;h='X-Access-Key'}}
+  if(x.r.ok){c.head=h;return x.j}
+  const m=x.j?.message||'',s=x.r.status;
+  throw new Error(/exhaust/i.test(m)?'Tu as utilisé toutes les requêtes de ton compte JSONBin.':/100\s?kb|too large/i.test(m)||s===413?'Ta liste dépasse la taille autorisée par ton compte JSONBin.':s===404?'Ce bin est introuvable avec cette clé. Vérifie le Bin ID et la clé.':s===401||s===403?'JSONBin refuse cette clé. Vérifie qu’elle est complète et qu’elle a le droit de lire, créer et modifier des bins.':'JSONBin a répondu avec une erreur '+s+'.');
+}
+/* null = bin vide ; refuse un bin qui sert à autre chose */
+async function jbOpen(rec){
+  if(rec?.app==='mfs'&&typeof rec.z==='string'){try{const d=await unzip(rec.z);if(d&&typeof d==='object')return d}catch{}throw new Error('Le contenu de ce bin est illisible. Rien n’a été modifié.')}
+  const ks=rec&&typeof rec==='object'?Object.keys(rec):[''];
+  if(!ks.length||(ks.length===1&&ks[0]==='sample'&&rec.sample==='Hello World'))return null;
+  throw Object.assign(new Error('Ce bin contient déjà les données d’un autre projet. Je n’y ai pas touché. Laisse la case Bin ID vide pour créer un bin réservé à tes films.'),{foreign:1});
+}
+const mergeLists=(a,b)=>{const o={...b,...a};for(const i in o)if(a[i]&&b[i])o[i]={n:a[i].n,i:{...b[i].i,...a[i].i}};return o};
+function clMerge(a,b){ // modifié des deux côtés : on ne perd aucune coche
+  if(typeof a!=='object'||typeof b!=='object')return a;
+  const n=(b.at||0)>(a.at||0)?{...a,...b}:{...b,...a};
+  if(a.seen||b.seen)n.seen=true;
+  if(a.eps||b.eps){n.eps={};for(const x of [a.eps||{},b.eps||{}])for(const s in x)n.eps[s]={...n.eps[s],...x[s]}}
+  if(state({...n,want:false}))n.want=false;
+  return n;
+}
+const take=(L,R)=>{if(typeof R!=='object'||!L?.aired)return R;const o={...R};for(const f of LOCAL)o[f]=L[f];o.upd=0;return o};
+async function clRun(){
+  cl=read('mfs.cloud',{});if(!cl.bin)return false;
+  const bin=cl.bin,c=cl,doc=await jbOpen((await jb(c,'GET',`/${bin}/latest`)).record);
+  if(cl!==c)return false;
+  const snap=doc?c.snap||{}:{};let changed=false;
+  if(doc)for(const k of new Set([...Object.keys(doc),...Object.keys(snap)])){
+    if(!okKey(k))continue;
+    const L=getL(k),R=doc[k],S=snap[k],hl=L==null?undefined:hash(L),hr=R==null?undefined:hash(R);
+    if(hr===S||hl===hr)continue;                      // rien de neuf à distance
+    if(hl===S){setL(k,R==null?null:take(L,R));changed=true}  // rien de neuf ici
+    else if(R!=null){setL(k,L==null?R:k==='p:lists'?mergeLists(L,R):['p:journal','p:goals','p:subs'].includes(k)?{...R,...L}:k.startsWith('p:')?L:clMerge(L,R));changed=true}
+  }
+  if(changed)persist();
+  const now=Object.fromEntries(allL().map(k=>[k,hash(getL(k))])),far=doc?Object.fromEntries(Object.entries(doc).filter(([k])=>okKey(k)).map(([k,v])=>[k,hash(v)])):null;
+  if(!far||canon(now)!==canon(far)){const b=await pack();c.size=b.length;await jb(c,'PUT','/'+bin,b);if(cl!==c)return changed}
+  c.snap=now;c.last=Date.now();saveCl();return changed;
+}
+/* Titres disponibles sur le serveur Plex : lus depuis le Mac, partagés dans un second bin */
+async function plexShare(){
+  if(!cl.bin)return;const n=Object.keys(plexLib).length;
+  if(local){
+    const h=n&&hash(plexLib);if(!n||(cl.plexh===h&&prefs.plexbin))return;
+    const m=[...new Set(Object.values(plexLib).map(v=>v[0]))],body=JSON.stringify({app:'mfs-plex',v:1,z:await zip({m,k:Object.fromEntries(Object.entries(plexLib).map(([k,v])=>[k,[m.indexOf(v[0]),v[1]]]))})});
+    if(prefs.plexbin)await jb(cl,'PUT','/'+prefs.plexbin,body);
+    else{const id=(await jb(cl,'POST','',body,{'X-Bin-Private':'true','X-Bin-Name':'mes-films-plex'}))?.metadata?.id;if(!id)return;prefs.plexbin=id;save()}
+    cl.plexh=h;saveCl();
+  }else if(/^[a-f0-9]{24}$/i.test(prefs.plexbin||'')&&(!n||Date.now()-(cl.plexat||0)>864e5)){
+    const x=(await jb(cl,'GET',`/${prefs.plexbin}/latest`)).record;if(x?.app!=='mfs-plex')return;
+    const d=await unzip(x.z);plexLib=Object.fromEntries(Object.entries(d.k).map(([k,[i,rk]])=>[k,[d.m[i],rk]]));savePx();cl.plexat=Date.now();saveCl();
+  }
+}
+let plexNote='';
+async function cloudSync(){
+  if(!cl.bin)return;if(clBusy){clAgain=true;return}
+  clBusy=true;clMsg='Synchronisation…';if(view==='cloud')cloudView();
+  try{const ch=await(navigator.locks?navigator.locks.request('mfs.cloud',clRun):clRun());clMsg='';if(ch)relist();try{await plexShare();plexNote=''}catch(e){plexNote='Liste des titres de ton Plex non partagée : '+e.message}}
+  catch(e){clMsg=e.message}
+  clBusy=false;banner();if(view==='cloud')cloudView();
+  if(clAgain){clAgain=false;clSoon()}
+}
+const clSoon=(ms=20000)=>{if(cl.bin){clearTimeout(clT);clT=setTimeout(cloudSync,ms)}};
+const dirty=()=>{const s=cl.snap||{},k=allL();return k.length!==Object.keys(s).length||k.some(x=>s[x]!==hash(getL(x)))};
+document.addEventListener('visibilitychange',()=>{if(!cl.bin)return;if(document.hidden){if(dirty())cloudSync()}else if(Date.now()-(cl.last||0)>18e5)cloudSync()});
+function cloudView(){
+  run++;
+  if(cl.bin){main.innerHTML=back+`<h1>JSONBin</h1><p>Ta liste est reliée à ton compte JSONBin.</p><p role="status">${esc(clMsg||(cl.last?'Dernière synchronisation : '+new Date(cl.last).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})+'.':''))}</p>
+    ${plexNote?`<p class="soft">${esc(plexNote)}</p>`:''}<p>Bin ID : <strong>${esc(cl.bin)}</strong><br><span class="soft">Utilise ce Bin ID et ta clé pour retrouver ta liste sur un autre appareil.</span></p>
+    <div class="row"><button class="btn main" data-act="clsync"${clBusy?' disabled':''}>Synchroniser maintenant</button><button class="btn" data-act="clout"${clBusy?' disabled':''}>Déconnecter</button></div>
+    <p class="soft">Tes changements partent tout seuls, environ 20 secondes après le dernier. Le compte gratuit donne 10 000 requêtes en tout, donc le site les regroupe.</p>
+    <h2>Connexion automatique</h2><p>Crée une fois le fichier <strong>acces.json</strong> et ajoute-le sur GitHub, à côté d’index.html. Ensuite, ton nom et ton mot de passe suffiront sur tous tes appareils : JSONBin et le catalogue se relieront tout seuls.</p>
+    <div class="setup" style="margin-left:0"><form id="accform"><input name="u" aria-label="Utilisateur" value="${esc(userName())}" autocomplete="username" required><input name="p" type="password" minlength="12" aria-label="Mot de passe, 12 caractères minimum" placeholder="Mot de passe (12 caractères minimum)" autocomplete="new-password" required><input name="p2" type="password" aria-label="Confirme le mot de passe" placeholder="Confirme le mot de passe" autocomplete="new-password" required><button class="btn main">Créer acces.json</button></form><p id="accerr" role="status"></p></div>
+    <p class="soft">Ce fichier sera public, mais tes clés y sont chiffrées. Choisis donc un mot de passe long, que tu n’utilises nulle part ailleurs. Si tu changes de clé JSONBin, recrée le fichier.</p>`;return}
+  main.innerHTML=back+`<div class="setup"><h1>Relier JSONBin</h1><p>Ta liste sera aussi enregistrée dans ton compte JSONBin, et tu pourras la retrouver sur un autre appareil.</p>
+  <ol><li>Copie ta clé depuis la page <a href="https://jsonbin.io/api-keys" target="_blank" rel="noopener">API Keys de JSONBin</a>.</li><li>Le Bin ID de ta liste est déjà rempli. Si tu vides la case, le site crée un nouveau bin privé.</li></ol>
+  <div id="autobox"></div><form id="clform"><input name="k" type="password" aria-label="Clé JSONBin" placeholder="Clé JSONBin" autocomplete="off" required><input name="bin" aria-label="Bin ID, facultatif" placeholder="Bin ID (facultatif)" autocomplete="off" value="${MY_BIN}"><button class="btn main">Relier</button></form>
+  <p id="clerr" role="alert">${esc(clMsg)}</p><p class="soft">La clé reste dans ce navigateur et n’est envoyée qu’à JSONBin.</p></div>`;
+  const r=run;getAcces().then(a=>{const x=$('#autobox');if(a&&x&&r===run)x.outerHTML=`<h2>Relier automatiquement</h2><form id="autoform"><input name="u" aria-label="Utilisateur" placeholder="Utilisateur" value="${esc(userName())}" autocomplete="username" required><input name="p" type="password" aria-label="Mot de passe de connexion automatique" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn main">Relier</button></form><p id="autoerr" role="alert"></p><h2>Ou avec ta clé</h2>`});
+}
+const userName=()=>{try{return JSON.parse(raw.getItem('mfs.user')).name}catch{return''}};
+async function autoLink(fm){
+  const e=$('#autoerr'),b=fm.querySelector('button'),a=await getAcces();b.disabled=true;e.textContent='Un instant…';
+  const d=a&&await openAcces(a,fm.u.value,fm.p.value);
+  if(!d){b.disabled=false;fm.p.value='';e.textContent='Utilisateur ou mot de passe incorrect.';return}
+  cl=linkOf(a,d);clMsg='';saveCl();if(d.key&&!key){key=d.key;store.setItem('mfs.key',key)}
+  if(view==='cloud')cloudView();await cloudSync();refresh();
+}
+async function makeAcces(fm){
+  const say=t=>$('#accerr').textContent=t,b=fm.querySelector('button'),p=fm.p.value;
+  if(p.length<12)return say('Il faut au moins 12 caractères.');
+  if(p!==fm.p2.value)return say('Les deux mots de passe sont différents.');
+  b.disabled=true;say('Un instant…');
+  try{
+    const salt=b64(crypto.getRandomValues(new Uint8Array(16))),iter=2000000,z=await seal(await derive(p,salt,iter),JSON.stringify({key,cloud:{key:cl.key,bin:cl.bin,head:cl.head}}));
+    const u=URL.createObjectURL(new Blob([JSON.stringify({app:'mfs-acces',v:1,name:fm.u.value.trim(),salt,iter,at:Date.now(),z})],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='acces.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),1e4);
+    fm.p.value=fm.p2.value='';say('Le fichier acces.json est dans tes téléchargements. Ajoute-le sur GitHub, à côté d’index.html.');
+  }catch{say('Le fichier n’a pas pu être créé. Réessaie.')}
+  b.disabled=false;
+}
+async function clLogin(fm){
+  const err=t=>{const e=$('#clerr');if(e)e.textContent=t},b=fm.querySelector('button'),c={key:fm.k.value.trim(),bin:fm.bin.value.trim()};
+  if(!/^[\x21-\x7e]+$/.test(c.key))return err('La clé contient un caractère inattendu. Copie-la à nouveau.');
+  if(c.bin&&!/^[a-f0-9]{24}$/i.test(c.bin))return err('Un Bin ID contient 24 caractères, chiffres et lettres de a à f.');
+  b.disabled=true;err('Connexion…');
+  try{
+    if(c.bin)await jbOpen((await jb(c,'GET',`/${c.bin}/latest`)).record);
+    else{c.bin=(await jb(c,'POST','',await pack(),{'X-Bin-Private':'true','X-Bin-Name':'mes-films-et-series'}))?.metadata?.id;if(!c.bin)throw new Error('JSONBin n’a pas renvoyé de Bin ID. Réessaie.')}
+    cl=c;clMsg='';saveCl();if(view==='cloud')cloudView();cloudSync();
+  }catch(e){b.disabled=false;err(e.message)}
+}
+
+/* ---------- actions ---------- */
+document.addEventListener('click',async ev=>{
+  if(ev.target===dlg)return dlg.close();
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.view){view=b.dataset.view;$('#search').value='';render();scrollTo(0,0);return}
+  const a=b.dataset.act,k=b.dataset.k||open?.k;if(!a)return;
+  const s=+b.dataset.s,e=+b.dataset.e;
+  if(a==='open')return openItem(k);
+  if(a==='close')return dlg.close();
+  if(a==='retry')return render();
+  if(a==='more')return more(b);
+  if(a==='tab'){mineTab=b.dataset.t;return mine()}
+  if(a==='export'){
+    const u=URL.createObjectURL(new Blob([JSON.stringify({app:'mfs',lib,hidden,prefs})],{type:'application/json'}));
+    const l=document.createElement('a');l.href=u;l.download='mes-films-et-series-'+today()+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),1e4);store.setItem('mfs.lastbk',Date.now());banner();return}
+  if(a==='import')return $('#file').click();
+  if(a==='key')return setup();
+  if(a==='lock'){await store.q;await forget();return location.reload()}
+  if(a==='onlymine'){onlyMine=!onlyMine;store.setItem('mfs.onlymine',onlyMine);return view==='tonight'?tonightView():render()}
+  if(a==='tngo')return tonightGo();
+  if(a==='who')return whoIs(+b.dataset.id);
+  if(a==='weekgo')return weekGo();
+  if(a==='weekics')return weekIcs();
+  if(a==='duogo')return duoGo();
+  if(a==='duolink')return duoLink();
+  if(a==='duohere')return voteUI(main,duo.l,'À ton tour de voter',yes=>{if(view!=='duo')return;const both=yes.filter(i=>duo.y.includes(i));main.innerHTML=`<div class="vote">${matchHTML(duo.l,both)}<div class="row"><button class="btn" data-act="duogo">Autres propositions</button></div></div>`});
+  if(a==='recap')return openItem(k,'recap');
+  if(a==='goalopen')return openItem(k,'goal');
+  if(a==='goaldel'){delete prefs.goals[k];save();sheet();return redrawCard(k)}
+  if(a==='emo'){const j=(prefs.journal||={})[k]||={},v=b.dataset.v,e=j.e||[];j.e=e.includes(v)?e.filter(x=>x!==v):[...e,v];if(!j.e.length)delete j.e;if(!j.e&&!j.n)delete prefs.journal[k];save();return sheet()}
+  if(a==='bnoff'){bnOff=Date.now();return banner()}
+  if(a==='listname'){const x=prefs.lists[mineTab.slice(2)],n=prompt('Nouveau nom de la liste',x.n)?.trim().slice(0,40);if(n){x.n=n;save();mine()}return}
+  if(a==='listdel'){const i=mineTab.slice(2);if(confirm(`Supprimer la liste « ${prefs.lists[i].n} » ? Les titres restent dans tes films et séries.`)){delete prefs.lists[i];mineTab='progress';save();mine()}return}
+  if(a==='clsync')return cloudSync();
+  if(a==='clout'){cl={off:1};saveCl();clMsg='';toast('Déconnecté. Ta liste reste ici et dans JSONBin.');return cloudView()}
+  if(a==='nfpick')return $('#nffile').click();
+  if(a==='nfok')return nfApply();
+  if(a==='nfno'){nf={busy:'',films:[],shows:[],lost:[],ready:false,note:''};return netflixView()}
+  if(a==='onlyplex'){onlyPlex=!onlyPlex;return foryou()}
+  if(a==='pxlogin')return pxLogin();
+  if(a==='pxcancel'){pxLink=0;return plexView()}
+  if(a==='pxsync')return pxSync();
+  if(a==='pxfull')return pxSync(true);
+  if(a==='pxout'){px={cid:px.cid};if(local)plexLib={};savePx();toast('Plex est déconnecté. Ta liste est conservée.');return plexView()}
+  if(a==='hide'){hidden[k]=1;save();b.closest('.card').remove();return}
+  if(a==='next'){setEps(k,[[s,e]],true);toast(`Saison ${s}, épisode ${e} coché`);return render()}
+  if(a==='seen'){const o=entry(k);o.seen=!o.seen;if(o.seen){o.want=false;o.at=Date.now()}else delete o.rate;tidy(k)}
+  if(a==='want'){const o=entry(k);o.want=!o.want;o.at=Date.now();if(open?.info)Object.assign(o,open.info);tidy(k)}
+  if(a==='rate'){const o=entry(k);o.rate=o.rate===b.dataset.v?undefined:b.dataset.v;save()}
+  if(a==='all'){const l=airedList(open.info),un=l.length&&l.every(([x,y])=>has(lib[k]||{},x,y));if(un&&!confirm('Décocher tous les épisodes de cette série ?'))return;if(un)delete lib[k].rate;setEps(k,l,!un)}
+  if(a==='season'){const l=open.info.aired[s].map(x=>[s,x]);setEps(k,l,!l.every(([x,y])=>has(lib[k]||{},x,y)))}
+  if(a==='upto')setEps(k,airedList(open.info).filter(([x,y])=>x<s||(x===s&&y<=e)),true);
+  if(dlg.open&&open?.d)sheet();
+  redrawCard(k);
+});
+document.addEventListener('change',async ev=>{
+  const t=ev.target;
+  if(t.dataset.f){f[t.dataset.f]=t.value;if(t.dataset.f==='type')f.genre='';discover()}
+  else if('recent' in t.dataset){recent=t.value;store.setItem('mfs.recent',recent);foryou()}
+  else if(t.dataset.tn){tn[t.dataset.tn]=t.value;if(t.dataset.tn==='type')tn.time='0';tnShown.clear();tonightView()}
+  else if(t.dataset.prov){const ids=t.dataset.prov.split(',').map(Number),s=new Set(prefs.prov||[]);for(const i of ids)t.checked?s.add(i):s.delete(i);prefs.prov=[...s].sort((a,b)=>a-b);save();checkArrivals()}
+  else if(t.dataset.slot!==undefined){const w=prefs.week||={};(w.slots||={})[t.dataset.slot]=+t.value;save()}
+  else if('start' in t.dataset){if(t.value){(prefs.week||={}).start=t.value;save()}}
+  else if('emo' in t.dataset){emo=t.value;foryou()}
+  else if('note' in t.dataset){const n=t.value.trim().slice(0,240),j=(prefs.journal||={})[open.k]||={};if(n)j.n=n;else delete j.n;if(!j.e&&!j.n)delete prefs.journal[open.k];save()}
+  else if(t.dataset.sub!==undefined){const v=Math.min(200,Math.max(0,parseFloat(t.value.replace(',','.'))||0));if(v)(prefs.subs||={})[t.dataset.sub]=v;else if(prefs.subs)delete prefs.subs[t.dataset.sub];save();subsView()}
+  else if('year' in t.dataset){stYear=t.value;statsView()}
+  else if(t.dataset.list){const x=prefs.lists[t.dataset.list],k=open.k;if(t.checked)x.i[k]=slim(items.get(k));else delete x.i[k];save();sheet();if(view==='mine')mine()}
+  else if(t.dataset.nf)nf[t.dataset.nf][+t.dataset.i].on=t.checked;
+  else if(t.id==='nffile'&&t.files[0]){const x=t.files[0];await nfRead(x);t.value=''}
+  else if(t.dataset.ep){const s=t.dataset.s,e=t.dataset.ep;setEps(open.k,[[+s,+e]],t.checked);sheet();dlg.querySelector(`input[data-s="${s}"][data-ep="${e}"]`)?.focus({preventScroll:true});redrawCard(open.k)}
+  else if(t.id==='file'&&t.files[0]){
+    try{const d=JSON.parse(await t.files[0].text());if(d.app!=='mfs'||!d.lib||typeof d.lib!=='object')throw 0;
+      for(const [k,o] of Object.entries(d.lib))if(!/^(movie|tv):\d+$/.test(k)||!o||kOf(o)!==k)throw 0;
+      if(!Object.keys(lib).length||confirm('Remplacer ta liste actuelle par cette sauvegarde, ici et dans JSONBin s’il est relié ?')){lib=d.lib;hidden=d.hidden||{};if(d.prefs&&typeof d.prefs==='object')prefs={...d.prefs,...(prefs.plexbin?{plexbin:prefs.plexbin}:{})};delete px.since;save();savePx();render();toast('Sauvegarde restaurée')}
+    }catch{toast('Ce fichier n’est pas une sauvegarde de ce site.')}
+    t.value='';
+  }
+});
+const slim=({t,id,title,poster,date,genres})=>({t,id,title,poster,date,genres});
+document.addEventListener('submit',async ev=>{
+  if(ev.target.id==='goalform'){ev.preventDefault();const k=open.k,o=lib[k]?lib[k]:entry(k);Object.assign(o,open.info);if(!state(o)){o.want=true;o.at=Date.now()}const p=prog(o);(prefs.goals||={})[k]={d:ev.target.d.value,n:p.total-p.done,c:dayN(Date.now())};save();sheet();return redrawCard(k)}
+  if(ev.target.id==='listform'){ev.preventDefault();const n=ev.target.n.value.trim();if(!n)return;(prefs.lists||={})[Date.now().toString(36)]={n,i:{[open.k]:slim(items.get(open.k))}};save();sheet();if(view==='mine')mine();return}
+  if(ev.target.id==='clform'){ev.preventDefault();return clLogin(ev.target)}
+  if(ev.target.id==='accform'){ev.preventDefault();return makeAcces(ev.target)}
+  if(ev.target.id==='autoform'){ev.preventDefault();return autoLink(ev.target)}
+  if(ev.target.id!=='keyform')return;ev.preventDefault();
+  const old=key,b=ev.target.querySelector('button');key=ev.target.k.value.trim();b.disabled=true;
+  try{await api('/configuration');store.setItem('mfs.key',key);render();refresh();pxAuto()}
+  catch(e){key=old;b.disabled=false;$('#keyerr').textContent=e.auth?'Cette clé n’est pas reconnue. Vérifie que tu l’as copiée en entier.':e.message}
+});
+$('#search').addEventListener('input',ev=>{clearTimeout(timer);timer=setTimeout(()=>{if(!key){view='discover';return render()}const q=ev.target.value.trim();view=q?'search':view==='search'?'discover':view;render()},350)});
+dlg.addEventListener('close',()=>{open=null});
+if(Object.keys(lib).length)view='next';
+render();refresh();pxAuto();cloudSync();
+</script>
+</body>
+</html>
